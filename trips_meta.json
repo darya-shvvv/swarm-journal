@@ -2301,5 +2301,50 @@
         2
       ]
     ]
+  },
+  {
+    "id": 38,
+    "name": "Belarus & Russia 🚌",
+    "start_date": "2026-11-28",
+    "end_date": "2026-11-29",
+    "start_ts": 1795884637,
+    "start_year": 2026,
+    "duration": 2,
+    "checkin_count": 7,
+    "unique_places": 7,
+    "countries": [
+      "Belarus",
+      "Russia"
+    ],
+    "cities": [
+      "Minsk",
+      "Dolostsy",
+      "Lyepyel",
+      "Polotsk",
+      "Opochka"
+    ],
+    "tags": [],
+    "top_cats": [
+      [
+        "Bus Station",
+        2
+      ],
+      [
+        "Fuel Station",
+        2
+      ],
+      [
+        "Bus Line",
+        1
+      ],
+      [
+        "Border Crossing",
+        1
+      ],
+      [
+        "Country",
+        1
+      ]
+    ]
   }
 ]
