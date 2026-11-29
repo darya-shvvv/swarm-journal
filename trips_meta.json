@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 2,
-    "checkin_count": 50,
-    "unique_places": 50,
+    "checkin_count": 52,
+    "unique_places": 52,
     "countries": [
       "Russia",
       "Belarus"
@@ -2343,6 +2343,10 @@
         3
       ],
       [
+        "Plaza",
+        3
+      ],
+      [
         "Fuel Station",
         2
       ],
@@ -2359,12 +2363,8 @@
         2
       ],
       [
-        "Plaza",
+        "Monument",
         2
-      ],
-      [
-        "Bus Line",
-        1
       ]
     ]
   }
