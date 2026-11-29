@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 2,
-    "checkin_count": 46,
-    "unique_places": 46,
+    "checkin_count": 47,
+    "unique_places": 47,
     "countries": [
       "Russia",
       "Belarus"
@@ -2336,7 +2336,7 @@
       ],
       [
         "Road",
-        5
+        6
       ],
       [
         "Bus Station",
