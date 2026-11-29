@@ -2304,21 +2304,22 @@
   },
   {
     "id": 38,
-    "name": "Belarus & Russia 🚌",
+    "name": "Russia & Belarus 🚌",
     "start_date": "2026-11-28",
     "end_date": "2026-11-29",
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 2,
-    "checkin_count": 7,
-    "unique_places": 7,
+    "checkin_count": 9,
+    "unique_places": 9,
     "countries": [
-      "Belarus",
-      "Russia"
+      "Russia",
+      "Belarus"
     ],
     "cities": [
       "Minsk",
       "Dolostsy",
+      "Saint Petersburg",
       "Lyepyel",
       "Polotsk",
       "Opochka"
@@ -2327,7 +2328,7 @@
     "top_cats": [
       [
         "Bus Station",
-        2
+        3
       ],
       [
         "Fuel Station",
@@ -2343,6 +2344,10 @@
       ],
       [
         "Country",
+        1
+      ],
+      [
+        "City",
         1
       ]
     ]
