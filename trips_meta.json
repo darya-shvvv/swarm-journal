@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 2,
-    "checkin_count": 30,
-    "unique_places": 30,
+    "checkin_count": 31,
+    "unique_places": 31,
     "countries": [
       "Russia",
       "Belarus"
@@ -2335,11 +2335,11 @@
         3
       ],
       [
-        "Fuel Station",
-        2
+        "Road",
+        3
       ],
       [
-        "Road",
+        "Fuel Station",
         2
       ],
       [
