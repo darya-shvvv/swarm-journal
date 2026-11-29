@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 2,
-    "checkin_count": 44,
-    "unique_places": 44,
+    "checkin_count": 45,
+    "unique_places": 45,
     "countries": [
       "Russia",
       "Belarus"
@@ -2355,15 +2355,15 @@
         2
       ],
       [
+        "Church",
+        2
+      ],
+      [
         "Bus Line",
         1
       ],
       [
         "Border Crossing",
-        1
-      ],
-      [
-        "Country",
         1
       ]
     ]
