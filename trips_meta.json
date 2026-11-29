@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 2,
-    "checkin_count": 54,
-    "unique_places": 54,
+    "checkin_count": 55,
+    "unique_places": 55,
     "countries": [
       "Russia",
       "Belarus"
@@ -2347,6 +2347,10 @@
         3
       ],
       [
+        "Monument",
+        3
+      ],
+      [
         "Fuel Station",
         2
       ],
@@ -2360,10 +2364,6 @@
       ],
       [
         "Church",
-        2
-      ],
-      [
-        "Monument",
         2
       ]
     ]
