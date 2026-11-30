@@ -2310,7 +2310,7 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 3,
-    "checkin_count": 62,
+    "checkin_count": 63,
     "unique_places": 61,
     "countries": [
       "Russia",
@@ -2331,12 +2331,12 @@
         8
       ],
       [
-        "Road",
+        "Bridge",
         8
       ],
       [
-        "Bridge",
-        7
+        "Road",
+        8
       ],
       [
         "Bus Station",
