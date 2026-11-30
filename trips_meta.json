@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 3,
-    "checkin_count": 118,
-    "unique_places": 112,
+    "checkin_count": 121,
+    "unique_places": 114,
     "countries": [
       "Russia",
       "Belarus"
@@ -2331,23 +2331,23 @@
         17
       ],
       [
+        "Metro Station",
+        14
+      ],
+      [
         "Bridge",
         14
       ],
       [
-        "Metro Station",
-        13
-      ],
-      [
         "Plaza",
-        9
-      ],
-      [
-        "Neighborhood",
-        6
+        10
       ],
       [
         "Monument",
+        7
+      ],
+      [
+        "Neighborhood",
         6
       ],
       [
