@@ -2310,7 +2310,7 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 3,
-    "checkin_count": 67,
+    "checkin_count": 69,
     "unique_places": 65,
     "countries": [
       "Russia",
@@ -2343,15 +2343,15 @@
         4
       ],
       [
-        "Bus Station",
-        3
-      ],
-      [
         "Plaza",
-        3
+        4
       ],
       [
         "Monument",
+        4
+      ],
+      [
+        "Bus Station",
         3
       ],
       [
