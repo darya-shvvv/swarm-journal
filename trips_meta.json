@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 3,
-    "checkin_count": 107,
-    "unique_places": 101,
+    "checkin_count": 108,
+    "unique_places": 102,
     "countries": [
       "Russia",
       "Belarus"
@@ -2351,6 +2351,10 @@
         4
       ],
       [
+        "Park",
+        4
+      ],
+      [
         "Neighborhood",
         4
       ],
@@ -2360,10 +2364,6 @@
       ],
       [
         "Bus Station",
-        3
-      ],
-      [
-        "Park",
         3
       ]
     ]
