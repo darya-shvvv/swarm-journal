@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 3,
-    "checkin_count": 89,
-    "unique_places": 84,
+    "checkin_count": 92,
+    "unique_places": 87,
     "countries": [
       "Russia",
       "Belarus"
@@ -2339,19 +2339,23 @@
         8
       ],
       [
+        "Plaza",
+        5
+      ],
+      [
+        "Monument",
+        5
+      ],
+      [
         "Inn",
         4
       ],
       [
-        "Plaza",
-        4
-      ],
-      [
-        "Monument",
-        4
-      ],
-      [
         "Bus Station",
+        3
+      ],
+      [
+        "Park",
         3
       ],
       [
@@ -2361,10 +2365,6 @@
       [
         "Outdoor Sculpture",
         3
-      ],
-      [
-        "Fuel Station",
-        2
       ]
     ]
   }
