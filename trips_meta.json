@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 3,
-    "checkin_count": 92,
-    "unique_places": 87,
+    "checkin_count": 94,
+    "unique_places": 89,
     "countries": [
       "Russia",
       "Belarus"
@@ -2327,11 +2327,11 @@
     "tags": [],
     "top_cats": [
       [
-        "Bridge",
-        12
+        "Road",
+        13
       ],
       [
-        "Road",
+        "Bridge",
         12
       ],
       [
@@ -2351,6 +2351,10 @@
         4
       ],
       [
+        "Outdoor Sculpture",
+        4
+      ],
+      [
         "Bus Station",
         3
       ],
@@ -2360,10 +2364,6 @@
       ],
       [
         "Neighborhood",
-        3
-      ],
-      [
-        "Outdoor Sculpture",
         3
       ]
     ]
