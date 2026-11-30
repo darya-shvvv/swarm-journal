@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 3,
-    "checkin_count": 80,
-    "unique_places": 76,
+    "checkin_count": 82,
+    "unique_places": 77,
     "countries": [
       "Russia",
       "Belarus"
@@ -2332,7 +2332,7 @@
       ],
       [
         "Bridge",
-        9
+        10
       ],
       [
         "Metro Station",
@@ -2355,15 +2355,15 @@
         3
       ],
       [
+        "Neighborhood",
+        3
+      ],
+      [
         "Outdoor Sculpture",
         3
       ],
       [
         "Fuel Station",
-        2
-      ],
-      [
-        "Park",
         2
       ]
     ]
