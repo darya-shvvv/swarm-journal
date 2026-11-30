@@ -2310,7 +2310,7 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 3,
-    "checkin_count": 94,
+    "checkin_count": 95,
     "unique_places": 89,
     "countries": [
       "Russia",
@@ -2351,6 +2351,10 @@
         4
       ],
       [
+        "Neighborhood",
+        4
+      ],
+      [
         "Outdoor Sculpture",
         4
       ],
@@ -2360,10 +2364,6 @@
       ],
       [
         "Park",
-        3
-      ],
-      [
-        "Neighborhood",
         3
       ]
     ]
