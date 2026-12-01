@@ -2310,7 +2310,7 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 4,
-    "checkin_count": 125,
+    "checkin_count": 126,
     "unique_places": 116,
     "countries": [
       "Russia",
@@ -2331,11 +2331,11 @@
         17
       ],
       [
-        "Metro Station",
-        14
+        "Bridge",
+        15
       ],
       [
-        "Bridge",
+        "Metro Station",
         14
       ],
       [
