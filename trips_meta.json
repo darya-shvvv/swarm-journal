@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 5,
-    "checkin_count": 138,
-    "unique_places": 123,
+    "checkin_count": 139,
+    "unique_places": 124,
     "countries": [
       "Russia",
       "Belarus"
@@ -2328,7 +2328,7 @@
     "top_cats": [
       [
         "Bridge",
-        18
+        19
       ],
       [
         "Road",
