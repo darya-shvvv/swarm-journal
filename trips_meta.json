@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 5,
-    "checkin_count": 159,
-    "unique_places": 142,
+    "checkin_count": 160,
+    "unique_places": 143,
     "countries": [
       "Russia",
       "Belarus"
@@ -2343,11 +2343,11 @@
         13
       ],
       [
-        "Inn",
-        8
+        "Neighborhood",
+        9
       ],
       [
-        "Neighborhood",
+        "Inn",
         8
       ],
       [
