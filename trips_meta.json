@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 5,
-    "checkin_count": 162,
-    "unique_places": 145,
+    "checkin_count": 163,
+    "unique_places": 146,
     "countries": [
       "Russia",
       "Belarus"
@@ -2351,12 +2351,12 @@
         8
       ],
       [
-        "Monument",
+        "Park",
         8
       ],
       [
-        "Park",
-        7
+        "Monument",
+        8
       ],
       [
         "Church",
