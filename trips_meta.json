@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 5,
-    "checkin_count": 145,
-    "unique_places": 128,
+    "checkin_count": 146,
+    "unique_places": 129,
     "countries": [
       "Russia",
       "Belarus"
@@ -2363,8 +2363,8 @@
         5
       ],
       [
-        "Bus Station",
-        3
+        "Church",
+        4
       ]
     ]
   }
