@@ -2306,12 +2306,12 @@
     "id": 38,
     "name": "Russia & Belarus 🚌",
     "start_date": "2026-11-28",
-    "end_date": "2026-12-02",
+    "end_date": "2026-12-03",
     "start_ts": 1795884637,
     "start_year": 2026,
-    "duration": 5,
-    "checkin_count": 168,
-    "unique_places": 149,
+    "duration": 6,
+    "checkin_count": 169,
+    "unique_places": 150,
     "countries": [
       "Russia",
       "Belarus"
@@ -2323,7 +2323,8 @@
       "Lyepyel",
       "Polotsk",
       "Opochka",
-      "Pskov"
+      "Pskov",
+      "Lobok"
     ],
     "tags": [],
     "top_cats": [
