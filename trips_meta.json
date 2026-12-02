@@ -222,7 +222,7 @@
       ],
       [
         "Park",
-        27
+        26
       ],
       [
         "Plaza",
@@ -403,7 +403,7 @@
       ],
       [
         "Park",
-        9
+        8
       ],
       [
         "Plaza",
@@ -549,7 +549,7 @@
     "top_cats": [
       [
         "Park",
-        9
+        8
       ],
       [
         "Metro Station",
@@ -870,7 +870,7 @@
     "top_cats": [
       [
         "Park",
-        12
+        10
       ],
       [
         "Bus Line",
@@ -998,7 +998,7 @@
       ],
       [
         "Park",
-        6
+        5
       ],
       [
         "Other Great Outdoors",
@@ -1054,11 +1054,11 @@
     "tags": [],
     "top_cats": [
       [
-        "Park",
-        3
+        "Bus Stop",
+        2
       ],
       [
-        "Bus Stop",
+        "Park",
         2
       ],
       [
@@ -1090,7 +1090,7 @@
         1
       ],
       [
-        "Lake",
+        "Playground",
         1
       ]
     ]
@@ -2140,7 +2140,7 @@
     "top_cats": [
       [
         "Park",
-        80
+        73
       ],
       [
         "Plaza",
@@ -2306,11 +2306,11 @@
     "id": 38,
     "name": "Russia & Belarus 🚌",
     "start_date": "2026-11-28",
-    "end_date": "2026-12-01",
+    "end_date": "2026-12-02",
     "start_ts": 1795884637,
     "start_year": 2026,
-    "duration": 4,
-    "checkin_count": 133,
+    "duration": 5,
+    "checkin_count": 134,
     "unique_places": 121,
     "countries": [
       "Russia",
@@ -2344,7 +2344,7 @@
       ],
       [
         "Inn",
-        7
+        8
       ],
       [
         "Neighborhood",
