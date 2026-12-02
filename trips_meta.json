@@ -2310,7 +2310,7 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 5,
-    "checkin_count": 134,
+    "checkin_count": 135,
     "unique_places": 121,
     "countries": [
       "Russia",
@@ -2327,12 +2327,12 @@
     "tags": [],
     "top_cats": [
       [
-        "Road",
+        "Bridge",
         18
       ],
       [
-        "Bridge",
-        17
+        "Road",
+        18
       ],
       [
         "Metro Station",
