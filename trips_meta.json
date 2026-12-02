@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 5,
-    "checkin_count": 160,
-    "unique_places": 143,
+    "checkin_count": 161,
+    "unique_places": 144,
     "countries": [
       "Russia",
       "Belarus"
@@ -2332,7 +2332,7 @@
       ],
       [
         "Road",
-        18
+        19
       ],
       [
         "Metro Station",
