@@ -2310,8 +2310,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 6,
-    "checkin_count": 171,
-    "unique_places": 152,
+    "checkin_count": 173,
+    "unique_places": 153,
     "countries": [
       "Russia",
       "Belarus"
@@ -2361,11 +2361,11 @@
         8
       ],
       [
-        "Church",
+        "Bus Station",
         5
       ],
       [
-        "Outdoor Sculpture",
+        "Church",
         5
       ]
     ]
