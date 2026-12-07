@@ -374,6 +374,8 @@ jobs:
             for i in 1 2 3 4 5; do
               if git push; then break; fi
               echo "push rejected (attempt $i) — rebasing onto latest main"
+              # generated files the commit above left unstaged would block the rebase
+              git stash push -q || true
               git pull --rebase -X theirs origin main
               [ "$i" = 5 ] && { echo "push still failing after rebase retries"; exit 1; }
             done
