@@ -2378,8 +2378,8 @@
     "start_ts": 1796616264,
     "start_year": 2026,
     "duration": 1,
-    "checkin_count": 7,
-    "unique_places": 7,
+    "checkin_count": 8,
+    "unique_places": 8,
     "countries": [
       "Belarus"
     ],
@@ -2411,6 +2411,10 @@
       ],
       [
         "Big Box Store",
+        1
+      ],
+      [
+        "Neighborhood",
         1
       ]
     ]
