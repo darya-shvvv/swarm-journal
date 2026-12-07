@@ -2378,8 +2378,8 @@
     "start_ts": 1796616264,
     "start_year": 2026,
     "duration": 1,
-    "checkin_count": 13,
-    "unique_places": 13,
+    "checkin_count": 14,
+    "unique_places": 14,
     "countries": [
       "Belarus"
     ],
@@ -2391,6 +2391,10 @@
     "top_cats": [
       [
         "Rail Station",
+        2
+      ],
+      [
+        "Big Box Store",
         2
       ],
       [
@@ -2407,10 +2411,6 @@
       ],
       [
         "Plaza",
-        1
-      ],
-      [
-        "Big Box Store",
         1
       ],
       [
