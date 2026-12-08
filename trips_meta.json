@@ -2378,8 +2378,8 @@
     "start_ts": 1796616264,
     "start_year": 2026,
     "duration": 2,
-    "checkin_count": 32,
-    "unique_places": 32,
+    "checkin_count": 33,
+    "unique_places": 33,
     "countries": [
       "Belarus"
     ],
@@ -2396,6 +2396,10 @@
       ],
       [
         "Rail Station",
+        2
+      ],
+      [
+        "City",
         2
       ],
       [
@@ -2420,10 +2424,6 @@
       ],
       [
         "Train",
-        1
-      ],
-      [
-        "City",
         1
       ],
       [
