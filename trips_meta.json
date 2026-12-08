@@ -2378,14 +2378,15 @@
     "start_ts": 1796616264,
     "start_year": 2026,
     "duration": 2,
-    "checkin_count": 31,
-    "unique_places": 31,
+    "checkin_count": 32,
+    "unique_places": 32,
     "countries": [
       "Belarus"
     ],
     "cities": [
       "Hrodna",
-      "Minsk"
+      "Minsk",
+      "Strachanyaty"
     ],
     "tags": [],
     "top_cats": [
@@ -2410,6 +2411,10 @@
         2
       ],
       [
+        "Fuel Station",
+        2
+      ],
+      [
         "Platform",
         1
       ],
@@ -2423,10 +2428,6 @@
       ],
       [
         "Neighborhood",
-        1
-      ],
-      [
-        "Shopping Mall",
         1
       ]
     ]
