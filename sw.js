@@ -1,6 +1,6 @@
 // Service worker — versioned per build so a fresh deploy invalidates old caches.
-// 20261214181854 is substituted at build time with the build timestamp.
-const VERSION = '20261214181854';
+// 20261215070720 is substituted at build time with the build timestamp.
+const VERSION = '20261215070720';
 const CACHE = 'foursq-' + VERSION;
 // Tiny app shell precached on install; every other page is runtime-cached.
 const SHELL = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest'];
