@@ -677,6 +677,11 @@ def main() -> None:
     all_checkin_rows, venue_meta = parse_checkins(args.csv, config_dir=_cfg, city_review=_rev,
                                                    backfill_path=args.backfill)
     visited_vids = {r[2] for r in all_checkin_rows if r[2]}  # index 2 = venue_id
+    # A CSV that parses to nothing is a broken file, not an empty history: every
+    # venue would read as an orphan (the other dashboard lost 34k venues this way,
+    # 2026-12-22). Stop before any write.
+    if not all_checkin_rows:
+        sys.exit(f"D1 sync: ABORT — {args.csv} gave 0 check-ins (no checkin_id column?); nothing written")
 
     if args.fix_city_country:
         # UPDATE every D1 row whose city / country / city_inferred differs from what
