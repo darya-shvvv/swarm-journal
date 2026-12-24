@@ -9,7 +9,7 @@ Already-fixed entries (present in city_fixes.json) are excluded.
 
 Usage:
     python scripts/gen_city_review.py \
-        --csv  C:/Users/toouur/Documents/GitHub/foursquare-data/checkins.csv \
+        --csv  C:/Users/dshvvv/Documents/GitHub/foursquare-data/checkins.csv \
         --out  city_review.csv
 
 Output columns:

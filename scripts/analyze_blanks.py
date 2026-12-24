@@ -2,7 +2,7 @@ import csv, json, math, sys, re, io
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-CHECKINS = 'C:/Users/toouur/Documents/GitHub/foursquare-data/checkins.csv'
+CHECKINS = 'C:/Users/dshvvv/Documents/GitHub/foursquare-data/checkins.csv'
 CITY_FIXES = 'config/city_fixes.json'
 COUNTRY_FIXES = 'config/country_fixes.json'
 CITY_MERGE = 'config/city_merge.yaml'

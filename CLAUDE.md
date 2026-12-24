@@ -139,6 +139,9 @@ python -m http.server 8000
 
 ## Stable Implementation Notes
 
+- Scripts, templates and Pages Functions are shared with the upstream dashboard and copied from it by its `scripts/sync_shared.py`: make changes there, not here. Site-specific parts: `config/`, `build.py`, the travel atlas, `index.html.tmpl`, `d1_schema.sql`.
+- Blank cities are filled from the neighbouring check-ins (`config/settings.yaml` `blank_city_fill: neighbours`), the reviewed table is the last resort.
+- Every build recounts the numbers shown on more than one page (`scripts/check_consistency.py` → `consistency.json`); a new difference is a warning on the update run.
 - `gen_*.py` may embed templates as base64 (`_TMPL_B64`); decode/edit/re-encode carefully.
 - `fetch_tips.py --sweep` is required to recover tips missing from `/users/self/tips` (often closed/deleted venue cases).
 - Tips UI normalization path: country via `CTRY_NORM`, city via `city_merge.yaml`.
@@ -146,7 +149,7 @@ python -m http.server 8000
 - Build placeholders are simple string substitution (`{{PLACEHOLDER}}`), not Jinja.
 - Search is served by `functions/api/search.js` (Cloudflare Pages Function at `/api/search?q=`). It queries D1 directly — no static `search-index.json` is generated or committed.
 - `sync_to_d1.py` is incremental: checkins append-only, venues only for touched IDs, tips/ratings/lists gated by `--tips-changed` / `--ratings-changed` / `--lists-changed` flags (CI passes fetch step outputs).
-- D1 stores normalised city/country (same as the site): `sync_to_d1.py` and `gen_d1_dump.py` run check-ins through `transform.apply_transforms`, and tips/list venues through `config/country_aliases.json` + `city_merge.yaml` (`scripts/d1_normalize.py`). After changing those configs, force-resync D1 ("Resync checkins + venues to D1" + "Force resync D1 tables" → tips).
+- D1 stores normalised city/country (same as the site): `sync_to_d1.py` and `gen_d1_dump.py` run check-ins through `transform.apply_transforms`, and tips/list venues take the place of their check-ins, else go through `config/country_aliases.json` + `city_merge.yaml` (`scripts/d1_normalize.py`). After changing those configs, force-resync D1 ("Resync checkins + venues to D1" + "Force resync D1 tables" → tips).
 - D1 free-tier budget (100k rows written / 5M read per day) — ported from upstream: tips/ratings/trips/lists/companions are content-hash gated via `sync_state` (unchanged = 0 writes), table COUNTs are cached per UTC day, search uses FTS5 (`venues_fts`/`tips_fts`/`trips_fts`) + the small `companions` table with a 10-min edge cache, and the sync prints `D1 usage this run`. Avoid full resyncs: after a city/country config change use "Force resync D1 tables" → `fix_city_country` (targeted UPDATEs). The D1 step in `update-dashboard.yml` is `continue-on-error` so a D1 failure never blocks the HTML commit.
 - Companion search covers all three source fields: `with_name`, `created_by_name` (UNION query), and `overlaps_name` (comma-separated, split in JS).
 - Feed (`feed.html` / `functions/api/feed.js`) uses **bidirectional cursor-based virtual scroll**:

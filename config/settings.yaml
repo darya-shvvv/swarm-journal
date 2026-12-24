@@ -34,3 +34,6 @@ output:
   trips_html: trips.html
 
 new_country_year_overrides: {}
+# How check-ins without a city get one (transform.apply_transforms): "neighbours" =
+# the check-ins around it decide, the reviewed table is the last resort.
+blank_city_fill: neighbours

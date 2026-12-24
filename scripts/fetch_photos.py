@@ -131,13 +131,11 @@ def main() -> None:
 
     # Load existing photos.json
     if photos_path.exists():
-        try:
-            photos_by_checkin: dict[str, list[str]] = json.loads(
-                photos_path.read_text(encoding="utf-8")
-            )
-        except (json.JSONDecodeError, ValueError):
-            print(f"Warning: {photos_path} is corrupt or empty — starting fresh", file=sys.stderr)
-            photos_by_checkin = {}
+        # An unreadable file stops the run: starting from {} would write the file
+        # back with nothing but the newest photos.
+        photos_by_checkin: dict[str, list[str]] = json.loads(
+            photos_path.read_text(encoding="utf-8")
+        )
     else:
         photos_by_checkin = {}
 

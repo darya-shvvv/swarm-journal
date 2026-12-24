@@ -39,6 +39,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 from collections import defaultdict
@@ -46,12 +47,8 @@ from pathlib import Path
 
 import d1_client as d1
 import transform as _transform
-from d1_normalize import normalize_city, normalize_country
+from d1_normalize import normalize_place
 from metrics import collect_companions
-
-# Tips / list venues / venue-change diffs carry raw Foursquare city/country
-# (Беларусь, Минск, Fatih); check-ins are normalised via apply_transforms.
-_NORM_FIELD = {"city": normalize_city, "country": normalize_country}
 
 HERE = Path(__file__).parent
 
@@ -131,6 +128,16 @@ SQL_COMPANIONS = (
 # 128 unsynced check-ins went through them (the city-gate outage of 2026-10-01).
 D1_BIND_CHUNK = 90
 
+#: Check-in ids whose companions companion_aliases.json rewrote (filled while the
+#: CSV is parsed); the companion reconcile patches them in D1 like a companion fix.
+_ALIASED_IDS: set = set()
+# check-ins whose empty category was filled from venue_category_fixes (transform.CATEGORY_FILLED_KEY)
+_CATFILL_IDS: set = set()
+# Orphan-venue prune safety cap: at most this share of the venues table (or this
+# many, whichever is larger) in one run; more means the CSV is incomplete.
+ORPHAN_PRUNE_MAX_SHARE = 0.02
+ORPHAN_PRUNE_MIN_CAP = 200
+
 SQL_TIPS = (
     "INSERT OR REPLACE INTO tips "
     "(id,ts,text,venue,venue_id,city,country,lat,lng,category,"
@@ -187,6 +194,10 @@ def parse_checkins(csv_path: str, config_dir: str | None = None, city_review: st
         if city_review and Path(city_review).exists():
             resolver = _transform.build_blank_city_resolver(city_review)
         raw_rows = _transform.apply_transforms(raw_rows, mappings, blank_city_resolver=resolver)
+        _ALIASED_IDS.update(_str(r.get("checkin_id")) for r in raw_rows
+                            if r.get(_transform.COMPANION_ALIASED_KEY))
+        _CATFILL_IDS.update(_str(r.get("checkin_id")) for r in raw_rows
+                            if r.get(_transform.CATEGORY_FILLED_KEY))
     for row in raw_rows:
         cid = _str(row.get("checkin_id"))
         if not cid:
@@ -238,15 +249,15 @@ def parse_checkins(csv_path: str, config_dir: str | None = None, city_review: st
     return rows, dict(venue_meta)
 
 
-def parse_tips(tips_path: str):
+def parse_tips(tips_path: str, visited: dict | None = None):
+    """`visited` = venue_id -> meta of the check-ins: a tip shows the place its venue has there."""
     tips = json.load(open(tips_path, encoding="utf-8"))
     return [[
         t.get("id"), _int(t.get("ts")),
         _str(t.get("text")),
         _str(t.get("venue")),
         _str(t.get("venue_id")),
-        _str(normalize_city(t.get("city"))),
-        _str(normalize_country(t.get("country"))),
+        *map(_str, normalize_place(t.get("venue_id"), t.get("city"), t.get("country"), visited)),
         _float(t.get("lat")), _float(t.get("lng")),
         _str(t.get("category")),
         _int(t.get("agree_count")), _int(t.get("disagree_count")),
@@ -287,7 +298,7 @@ def parse_trips(trips_path: str):
     return rows
 
 
-def parse_lists(lists_path: str, visited_vids: set):
+def parse_lists(lists_path: str, visited_vids: set, visited: dict | None = None):
     data = json.load(open(lists_path, encoding="utf-8"))
     raw = data.get("items") or (data if isinstance(data, list) else [])
     list_rows, lv_rows = [], []
@@ -305,6 +316,7 @@ def parse_lists(lists_path: str, visited_vids: set):
             if not vid:
                 continue
             loc  = v.get("location") or {}
+            city, country = normalize_place(vid, loc.get("city"), loc.get("country"), visited)
             cats = v.get("categories") or []
             cat  = cats[0] if cats else {}
             icon = cat.get("icon") or {}
@@ -325,10 +337,10 @@ def parse_lists(lists_path: str, visited_vids: set):
                 _str(icon.get("suffix")),
                 _float(loc.get("lat")), _float(loc.get("lng")),
                 _str(loc.get("address")),
-                _str(normalize_city(loc.get("city"))),
+                _str(city),
                 _str(loc.get("state")),
                 _str(loc.get("cc")),
-                _str(normalize_country(loc.get("country"))),
+                _str(country),
                 formatted_address,
                 1 if vid in visited_vids else 0,
                 0,
@@ -467,6 +479,22 @@ def build_companion_rows(rows: list) -> list:
             for k, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
 
 
+def surplus_copies(source_rows: list, d1_counts: dict) -> dict:
+    """{check-in id: copies D1 holds beyond what the source lists}.
+
+    Only ids the source still lists count: an id gone from the CSV entirely is a
+    deletion and stays delete_checkin.py's job. Two cases produce a surplus: the
+    double-insert race in dedupe_against_d1, and a CSV row that used to repeat an
+    id and now carries its own (a same-second double check-in whose second id the
+    fetch had lost).
+    """
+    src: dict = {}
+    for r in source_rows:
+        src[r[0]] = src.get(r[0], 0) + 1
+    return {cid: n - src[cid] for cid, n in d1_counts.items()
+            if cid in src and n > src[cid]}
+
+
 def dedupe_against_d1(candidates: list, source_rows: list, d1_counts: dict) -> list:
     """Keep only as many copies of each check-in id as D1 is still missing.
 
@@ -514,6 +542,17 @@ def city_country_updates(rows: list, d1_vals: dict, sql_val) -> list[str]:
     return out
 
 
+def _sibling_backfill_venue_ids(csv_path: str | None) -> set:
+    """venue_ids of the backfill.csv next to --csv (empty when there is none)."""
+    if not csv_path:
+        return set()
+    p = Path(csv_path).with_name("backfill.csv")
+    if not p.exists():
+        return set()
+    with open(p, encoding="utf-8") as f:
+        return {(r.get("venue_id") or "").strip() for r in csv.DictReader(f)} - {""}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Incremental D1 sync for CI")
     ap.add_argument("--csv",        default=None)
@@ -524,10 +563,10 @@ def main() -> None:
     ap.add_argument("--config-dir", dest="config_dir", default=str(HERE.parent / "config"),
                     help="Config dir with city_fixes.json, country_fixes.json, city_merge.yaml "
                          "(default: <repo>/config). Pass empty string to skip transforms.")
-    ap.add_argument("--city-review", dest="city_review",
-                    default=str(HERE.parent / "config" / "city_merge_normalized_review.csv"),
-                    help="Review CSV for the blank-city resolver — same file build.py uses, so D1 "
-                         "cities match the site (default: <repo>/config/city_merge_normalized_review.csv)")
+    ap.add_argument("--city-review", dest="city_review", default=str(HERE.parent / "config" / "city_merge_normalized_review.csv"),
+                    help="Blank-city resolver table — the SAME file build.py reads, so D1's city "
+                         "column matches the site's counters (default: "
+                         "<repo>/config/city_merge_normalized_review.csv)")
     ap.add_argument("--tips",    default=None)
     ap.add_argument("--ratings", default=None,
                     help="Path to venueRatings.json (optional; required if --ratings-changed or --force-ratings)")
@@ -579,6 +618,10 @@ def main() -> None:
     ap.add_argument("--fix-city-country", dest="fix_city_country", action="store_true",
                     help="UPDATE all D1 checkin rows where transform changed city or country "
                          "(fixes blank cities synced before transform pipeline was applied)")
+    ap.add_argument("--fix-overlaps-ids", dest="fix_overlaps_ids", default="",
+                    help="Same overlaps_* reconcile as --fix-overlaps-hours, but for these check-in "
+                         "ids (comma/space separated, Swarm URLs fine) whatever their age — for a "
+                         "historic re-fetch (fix-overlaps.yml) of old check-ins")
     ap.add_argument("--fix-overlaps-hours", dest="fix_overlaps_hours", type=int, default=0,
                     help="UPDATE overlaps_name/overlaps_id in D1 for check-ins within the last N "
                          "hours whose companions changed since first sync. Check-ins are otherwise "
@@ -671,15 +714,17 @@ def main() -> None:
             counts_before[tbl] = 0
     print(f"D1 sync: counts before = {counts_before} (checkins counted below)", flush=True)
 
+    prune_refused = False   # set when the orphan-venue prune hit its safety cap
     # Parse CSV (always needed) — apply full transform pipeline so D1 gets resolved cities/countries
     _cfg = args.config_dir if args.config_dir else None
     _rev = args.city_review if args.config_dir else None
     all_checkin_rows, venue_meta = parse_checkins(args.csv, config_dir=_cfg, city_review=_rev,
                                                    backfill_path=args.backfill)
     visited_vids = {r[2] for r in all_checkin_rows if r[2]}  # index 2 = venue_id
-    # A CSV that parses to nothing is a broken file, not an empty history: every
-    # venue would read as an orphan (the other dashboard lost 34k venues this way,
-    # 2026-12-22). Stop before any write.
+    # A CSV that parses to (almost) nothing is a broken file, not an empty history:
+    # without check-ins every venue reads as an orphan and the companions table is
+    # rebuilt empty. That is exactly what a 17-column checkins.csv with no
+    # checkin_id did on 2026-12-22 (venues 34,410 -> 372). Stop before any write.
     if not all_checkin_rows:
         sys.exit(f"D1 sync: ABORT — {args.csv} gave 0 check-ins (no checkin_id column?); nothing written")
 
@@ -723,7 +768,8 @@ def main() -> None:
             sent += len(chunk)
         print(f"\r  fix-city-country: {sent}/{len(stmts)} done    ")
 
-    if args.fix_overlaps_hours > 0:
+    fix_ov_ids = set(re.findall(r"[0-9a-f]{24}", (args.fix_overlaps_ids or "").lower()))
+    if args.fix_overlaps_hours > 0 or fix_ov_ids:
         # Targeted UPDATE of overlaps_* for rows enriched AFTER their first sync.
         # Check-ins insert as INSERT OR IGNORE (append-only), so a friend-overlap
         # the daily recheck adds to an already-synced check-in never reaches D1 via
@@ -731,10 +777,13 @@ def main() -> None:
         # late companion. Compare the CSV's overlaps_name/id against D1 for rows
         # inside the recheck window and UPDATE any that drifted. Brand-new rows in
         # the window aren't in D1 yet → skipped here, carried by the insert below.
-        ov_cutoff = int(time.time()) - args.fix_overlaps_hours * 3600
+        # --fix-overlaps-ids adds named check-ins of any age to the window.
+        ov_cutoff = (int(time.time()) - args.fix_overlaps_hours * 3600
+                     if args.fix_overlaps_hours > 0 else None)
         # row layout (SQL_CHECKINS_NEW): id=0, date=1, overlaps_name=20, overlaps_id=21
         csv_ov = {row[0]: (row[20], row[21]) for row in all_checkin_rows
-                  if row[0] and _int(row[1]) >= ov_cutoff}
+                  if row[0] and ((ov_cutoff is not None and _int(row[1]) >= ov_cutoff)
+                                 or row[0] in fix_ov_ids)}
         d1_ov: dict = {}
         ov_ids = list(csv_ov.keys())
         for i in range(0, len(ov_ids), D1_BIND_CHUNK):
@@ -789,12 +838,17 @@ def main() -> None:
                         if not k.startswith("_")}
         except (json.JSONDecodeError, OSError) as exc:
             print(f"  companion-fixes: cannot read {cfix_path} — {exc}", flush=True)
+    cfix_ids |= _ALIASED_IDS
     if cfix_ids:
         # Column positions in SQL_CHECKINS_NEW. Deriving the list from
         # transform.COMPANION_FIX_FIELDS means a field added there without a
         # position here fails loudly (KeyError) instead of silently not syncing.
-        _CF_POS = {"with_name": 16, "with_id": 17, "overlaps_name": 20, "overlaps_id": 21}
-        cf_cols = list(_transform.COMPANION_FIX_FIELDS)
+        # shout too: an entry may replace or hide it (transform.COMPANION_SHOUT_FIELD)
+        _CF_POS = {"with_name": 16, "with_id": 17, "overlaps_name": 20, "overlaps_id": 21, "shout": 13,
+                   "created_by_name": 18, "created_by_id": 19}
+        # created_by too: an alias (companion_aliases.json) may rewrite the creator
+        cf_cols = (list(_transform.COMPANION_FIX_FIELDS) + [_transform.COMPANION_SHOUT_FIELD]
+                   + ["created_by_name", "created_by_id"])
         cf_idx  = [_CF_POS[c] for c in cf_cols]
         csv_cf = {row[0]: tuple(row[i] for i in cf_idx)
                   for row in all_checkin_rows if row[0] in cfix_ids}
@@ -815,8 +869,30 @@ def main() -> None:
         for i in range(0, len(cf_stmts), 50):
             d1._raw_with_retry("; ".join(cf_stmts[i:i + 50]))
         missing = len(cfix_ids) - len(csv_cf)
-        print(f"  companion-fixes: {len(cfix_ids)} override(s), {len(cf_stmts)} UPDATE(s) applied"
+        print(f"  companion-fixes: {len(cfix_ids)} override(s) incl. {len(_ALIASED_IDS)} aliased, "
+              f"{len(cf_stmts)} UPDATE(s) applied"
               + (f", {missing} id(s) not in this CSV" if missing > 0 else ""), flush=True)
+
+    # ── Categories of check-ins at venues Foursquare deleted ────────────────────
+    # Their rows carry no category at all; venue_category_fixes.json gives them one
+    # (transform fills `category` and marks the row). The check-in sync is append-only,
+    # so a row already in D1 would keep the empty category forever: reconcile it like
+    # the companion fixes above — a SELECT over a handful of ids, UPDATE only on drift.
+    if _CATFILL_IDS:
+        csv_cat = {row[0]: row[12] for row in all_checkin_rows if row[0] in _CATFILL_IDS}
+        cat_ids = sorted(csv_cat)
+        d1_cat: dict = {}
+        for i in range(0, len(cat_ids), D1_BIND_CHUNK):
+            id_chunk = cat_ids[i:i + D1_BIND_CHUNK]
+            ph = ",".join("?" * len(id_chunk))
+            for r in (d1.query(f"SELECT id,category FROM checkins WHERE id IN ({ph})", id_chunk) or []):
+                d1_cat[r["id"]] = r.get("category")
+        cat_stmts = [f"UPDATE checkins SET category={d1._sql_val(c)} WHERE id={d1._sql_val(cid)}"
+                     for cid, c in csv_cat.items() if cid in d1_cat and d1_cat[cid] != c]
+        for i in range(0, len(cat_stmts), 50):
+            d1._raw_with_retry("; ".join(cat_stmts[i:i + 50]))
+        print(f"  category-fills: {len(csv_cat)} check-in(s) at deleted venues, "
+              f"{len(cat_stmts)} UPDATE(s) applied", flush=True)
 
     # Per-table FTS dirtiness. `changed` is the coarse CI-facing "something
     # happened" signal (it drives the CHANGED= line workflows read) but it is the
@@ -903,6 +979,29 @@ def main() -> None:
                                 "WHERE id >= 'rf' AND id < 'rg'")
         rf_d1_count  = (rf_d1[0].get("n") or 0) if rf_d1 else 0
         real_d1_count = d1_count - rf_d1_count
+
+        # Copy-count reconcile: drop D1 copies the CSV no longer lists (newest seq
+        # first). GATED on a sync_state hash of the CSV's repeated ids, so the one
+        # GROUP BY scan runs when that set changes, plus on the daily census. Removing
+        # copies lowers real_d1_count, so the count guard below then finds and
+        # inserts any id that was hidden behind a repeat.
+        src_counts: dict = {}
+        for r in real_rows:
+            src_counts[r[0]] = src_counts.get(r[0], 0) + 1
+        dup_hash = _rows_hash(sorted(f"{k}:{n}" for k, n in src_counts.items() if n > 1))
+        if census or dup_hash != sync_hashes.get("checkin_copies"):
+            rep = d1.query("SELECT id, COUNT(*) AS n FROM checkins "
+                           "GROUP BY id HAVING COUNT(*) > 1") or []
+            surplus = surplus_copies(real_rows, {row["id"]: (row.get("n") or 0) for row in rep})
+            for cid, extra in sorted(surplus.items()):
+                d1.query("DELETE FROM checkins WHERE seq IN (SELECT seq FROM checkins "
+                         "WHERE id = ? ORDER BY seq DESC LIMIT ?)", [cid, extra])
+                print(f"D1 sync: removed {extra} surplus copy(ies) of check-in {cid}", flush=True)
+                d1_count -= extra
+                real_d1_count -= extra
+                checkin_count_after -= extra
+            _save_sync_hash("checkin_copies", dup_hash)
+
         if len(real_rows) > real_d1_count + len(new_checkin_rows):
             missing = len(real_rows) - real_d1_count - len(new_checkin_rows)
             print(f"D1 sync: row-count mismatch ({missing} unaccounted) — "
@@ -1100,7 +1199,22 @@ def main() -> None:
         # Orphan detection needs the complete D1 id set: on a non-census run
         # existing_venue_ids holds only the probed subset, so this difference
         # would read as ~20k orphans and delete the table. Census runs only.
-        orphan_ids = sorted(existing_venue_ids - meta_ids) if census else []
+        # A run without --backfill (fix-city-country, tips, ratings, lists, …)
+        # does not see the reconstructed rows, so their 77 backfill-only venues
+        # read as orphans: the first such run of a UTC day (the census) deleted
+        # them on 2026-11-16. Protect the venues of the sibling backfill.csv.
+        protected = set() if args.backfill else _sibling_backfill_venue_ids(args.csv)
+        orphan_ids = sorted(existing_venue_ids - meta_ids - protected) if census else []
+        # A real orphan is a venue whose last check-in was deleted or merged away: a
+        # handful a month. Thousands at once mean the input is wrong — refuse.
+        orphan_cap = max(ORPHAN_PRUNE_MIN_CAP, int(len(existing_venue_ids) * ORPHAN_PRUNE_MAX_SHARE))
+        if len(orphan_ids) > orphan_cap:
+            print(f"D1 sync: ERROR — {len(orphan_ids)} venue(s) look orphaned (cap {orphan_cap}); "
+                  f"the check-in input is probably incomplete — NOT pruning", flush=True)
+            prune_refused = True
+            orphan_ids = []
+        if census:
+            venue_count_after += len((existing_venue_ids & protected) - meta_ids)
         if orphan_ids:
             print(f"D1 sync: removing {len(orphan_ids)} orphaned venue(s) "
                   f"absent from check-in data", flush=True)
@@ -1140,14 +1254,14 @@ def main() -> None:
     if args.force_tips:
         print("  tips     : FORCE full resync — wiping and reinserting", flush=True)
         d1.query("DELETE FROM tips")
-        tip_rows = parse_tips(args.tips)
+        tip_rows = parse_tips(args.tips, venue_meta)
         d1.batch_upsert(SQL_TIPS, tip_rows, label="tips     ")
         _save_sync_hash("tips", _rows_hash(tip_rows))
         touched.update(('tips',))
         changed = True
         fts_dirty["tips_fts"] = True
     elif args.tips_changed == "true":
-        tip_rows = parse_tips(args.tips)
+        tip_rows = parse_tips(args.tips, venue_meta)
         h = _rows_hash(tip_rows)
         if h == sync_hashes.get("tips"):
             print("  tips     : skipped (content hash unchanged)", flush=True)
@@ -1232,10 +1346,11 @@ def main() -> None:
             vid = rec.get("venue_id")
             field = rec.get("field")
             if vid and field in ALLOWED_FIELDS:
-                # D1 holds the site's normalised names, so a raw Foursquare
-                # city/country from the diff must go through the same rules.
-                if field in _NORM_FIELD and rec.get("new_value"):
-                    rec = {**rec, "new_value": _NORM_FIELD[field](rec["new_value"])}
+                # D1 holds the names the site shows, so a raw Foursquare city or
+                # country goes through the same rules (a pinned venue keeps its pin).
+                if field in ("city", "country") and rec.get("new_value"):
+                    val = rec["new_value"]
+                    rec = {**rec, "new_value": normalize_place(vid, val, val)[field == "country"]}
                 by_venue.setdefault(vid, []).append(rec)
         # Separate merge records (field='venue_id') from metadata field updates
         merge_diffs = [r for r in diffs if r.get("field") == "venue_id" and r.get("venue_id") and r.get("new_value")]
@@ -1413,18 +1528,17 @@ def main() -> None:
         print("  lists    : FORCE full resync — wiping and reinserting", flush=True)
         d1.query("DELETE FROM list_venues")
         d1.query("DELETE FROM lists")
-        list_rows, lv_rows = parse_lists(args.lists, visited_vids)
+        list_rows, lv_rows = parse_lists(args.lists, visited_vids, venue_meta)
         d1.batch_upsert(SQL_LISTS,       list_rows, label="lists    ")
         d1.batch_upsert(SQL_LIST_VENUES, lv_rows,   label="list_venues")
         _save_sync_hash("lists", _rows_hash([list_rows, lv_rows]))
         touched.update(('lists', 'list_venues'))
         changed = True
     elif args.lists_changed == "true" and not args.lists:
-        # CI passes --lists-changed off the check-ins fetch flag, but lists.json
-        # is optional in the data repo — no file means nothing to sync, not an error.
+        # lists.json is optional in the data repo: no file means nothing to sync.
         print("  lists    : skipped (no lists file)", flush=True)
     elif args.lists_changed == "true":
-        list_rows, lv_rows = parse_lists(args.lists, visited_vids)
+        list_rows, lv_rows = parse_lists(args.lists, visited_vids, venue_meta)
         h = _rows_hash([list_rows, lv_rows])
         if h == sync_hashes.get("lists"):
             print("  lists    : skipped (content hash unchanged)", flush=True)
@@ -1548,11 +1662,10 @@ def main() -> None:
         three indexes — as COUNT(*) that was ~20k rows read per run (~200k/day)
         spent on a question a single row answers.
         """
-        # Probe the index's own shadow table, NOT `{table}` itself: these are
-        # external-content FTS tables, so `SELECT rowid FROM venues_fts` reads the
-        # BASE table and returns a row even when the index is empty (seen in
-        # prod: tips_fts stayed empty after the first sync, tip search found nothing).
         try:
+            # The index's own shadow table, NOT `{table}`: these are external-content
+            # tables, so selecting from them reads the BASE table and answers a row
+            # even when the index is empty.
             res = d1.query(f"SELECT 1 FROM {table}_docsize LIMIT 1")
         except Exception:
             return True    # unknown → treat as "may be empty" and rebuild
@@ -1596,6 +1709,8 @@ def main() -> None:
     print(f"CHANGED={'true' if changed else 'false'}", flush=True)
     print(d1.usage_summary(), flush=True)
     print("D1 sync: done", flush=True)
+    if prune_refused:
+        sys.exit("D1 sync: orphan prune refused (safety cap) — check the check-in input")
 
 
 if __name__ == "__main__":

@@ -329,7 +329,6 @@
   "Al Mansheyah Al Kubra": "Alexandria"  # ok
   "Manshiyya": "Alexandria"  # ok
   "Dahshūr": "Dahshur"  # ok — keeping simplified (small site, no diacritic in common use)
-  "'Izbat al Baḩr": "Alexandria"  # ok — coastal area of Alexandria
 
   # ══ EGYPT / CAIRO ══
   "Downtown": "Cairo"  # ok — Downtown Cairo
@@ -356,9 +355,7 @@
   "Mohandesin": "Cairo"  # ok — variant spelling
   "Mohandessin": "Cairo"  # ok — variant
   "Mohandiseen": "Cairo"  # ok — variant
-  "Bāb ash Sha'rīyah": "Cairo"  # ok
   "Rawḑ al Faraj": "Cairo"  # ok
-  "Al 'Abbāsīyah": "Cairo"  # ok
   "Bāb al Lūq": "Cairo"  # ok
   "Bab El Louk": "Cairo"  # ok
   "El Saiyida Zeinab": "Cairo"  # ok
@@ -379,8 +376,6 @@
   "Madīnat an Naşr": "Cairo"  # ok — Nasr City
   "Al Matar": "Cairo"  # ok — airport area
   "Ad Doqi": "Cairo"  # ok — Dokki
-  "Al Ma'ādī": "Al Maadi"  # ok — kept as separate city entry
-  "Ma'ādī al Khabīrī": "Al Maadi"  # ok — Maadi area
   "Al Basātīn": "Cairo"  # ok
   "Al Baghalah": "Cairo"  # ok
   "Al Abageyah": "Cairo"  # ok
@@ -388,7 +383,6 @@
   "Abdeen": "Cairo"  # ok
   "Abdin": "Cairo"  # ok
   "Al Khalīfah": "Cairo"  # ok
-  "Al Qal'ah": "Cairo"  # ok — Cairo Citadel area
   "Al Qalaa": "Cairo"  # ok
   "Al Abājīyah": "Cairo"  # ok
   "Qesm Al Khalifah": "Cairo"  # ok
@@ -403,10 +397,7 @@
   "Bab Al Shearia": "Cairo"  # ok
   "Abbassiya": "Cairo"  # ok
   "Al Zaher": "Cairo"  # ok
-  "Al 'Ajūzah": "Cairo"  # ok
   "Gazirat Mit Oqbah": "Cairo"  # ok
-  "Mīt 'Uqbah": "Cairo"  # ok
-  "Al 'Aţţārīn": "Alexandria"  # ok
   "Ramsis": "Cairo"  # ok — Ramses area
   "El Zabalin": "Cairo"  # ok
   "El-Darb El-Ahmar": "Cairo"  # ok
@@ -781,7 +772,6 @@
   "Chorzow": "Chorzów"  # ok — ASCII form
   "Grójec": "Grójec"  # ok — canonical
   "Grojec": "Grójec"  # ok — ASCII form
-  "Babięta": "Babięta"  # ok — canonical village
   "Babieta": "Babięta"  # ok — ASCII form
   "Szczecin": "Szczecin"  # ok — already Latin, no merge needed
   "Bydgoszcz": "Bydgoszcz"  # ok — already Latin
@@ -1254,7 +1244,6 @@
   "بورسعيد": "Port Said"
   "زمالك": "Cairo"
   "وسط البلد": "Cairo"
-  "Ma'ādī al Khabīrī": "Cairo"
 
   # Iran
   "یزد": "Yazd"
@@ -1276,7 +1265,6 @@
   "Città del Vaticano": "Vatican City"  # approved singleton review rank 804
   "Somma Lombardo": "Milan"  # approved singleton review rank 805
   "Kuropaty": "Minsk"  # approved singleton review rank 806
-  "Kogon": "Bukhara"  # approved singleton review rank 814
   "Voghjaberd": "Voghjaberd"  # approved singleton review rank 824
   "Hovhannavank": "Ohanavan"  # approved singleton review rank 826
   "Gjoemri": "Gyumri"  # approved singleton review rank 830
@@ -1373,7 +1361,6 @@
   "Nevel’": "Nevel"  # ok — RSQM — Pskov region city
   "Shlissel’burg": "Shlissel'burg"  # ok — RSQM — Ladoga fortress city
   "Skidzyel’": "Skidel"  # ok — RSQM — Belarusian Latin
-  "Valer’yanovo": "Valeryanovo"  # ok — RSQM — village near Minsk
   "Smarhon’": "Smarhon"  # ok — RSQM — 7 checkins
   "Lyepyel’": "Lyepyel"  # ok — RSQM — 2 checkins
   "Valer’yanovo": "Valeryanovo"  # ok — RSQM — already listed above, dedup OK

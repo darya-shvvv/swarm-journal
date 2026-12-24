@@ -1759,7 +1759,7 @@ def build_page(
                 return f'<div class="trip-cover" style="background-image:url(\'{_esc(thumb_url(src))}\')"></div>'
             trip_cards = "".join(
                 # per-trip pages are no longer built; trips.html opens the trip from its hash
-                f'<a class="trip-card" href="trips.html#trip-{t.get("id")}">'
+                f'<a class="trip-card" href="/trips.html#trip-{t.get("id")}">'
                 + _trip_cover(t) +
                 f'<div class="trip-body"><div class="trip-name">{_esc(t.get("name", "Trip"))}</div>'
                 f'<div class="trip-meta">{_esc(t.get("start_date", ""))} → {_esc(t.get("end_date", ""))} · {t.get("duration", 0)} days · {t.get("checkin_count", 0)} check-ins</div>'

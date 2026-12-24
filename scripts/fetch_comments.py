@@ -36,7 +36,7 @@ USAGE:
 
     # 2) Full back-fill into comments.json (Phase 1 + Phase 2)
     python scripts/fetch_comments.py --token "$FOURSQUARE_TOKEN" \
-        --out C:/Users/toouur/Documents/GitHub/foursquare-data/comments.json
+        --out C:/Users/dshvvv/Documents/GitHub/foursquare-data/comments.json
 
     # 3) Throttled run (e.g. 400 detail calls, then resume next time)
     python scripts/fetch_comments.py --token "$FOURSQUARE_TOKEN" \
@@ -319,7 +319,7 @@ def fetch_checkin_comments(token: str, cid: str, timeout: int = 30) -> tuple[lis
     """
     resp = requests.get(
         CHECKIN_COMMENTS_API.format(cid=cid),
-        params={"oauth_token": token, "v": API_V, "limit": 200},
+        params={"oauth_token": token, "v": API_V, "limit": "200"},
         timeout=timeout,
     )
     if _is_rate_limit(resp):

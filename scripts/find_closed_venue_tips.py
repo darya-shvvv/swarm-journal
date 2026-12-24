@@ -42,7 +42,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(message)s")
 TIP_API   = "https://api.foursquare.com/v2/tips/{tid}"
 VENUE_URL = "https://foursquare.com/v/{vid}"
 API_V     = "20231201"
-USER_ID   = "29447180"
+USER_ID   = "1413067054"
 WORKERS   = 20    # concurrent venue page fetches
 SLEEP_API = 0.2   # between /v2/tips calls
 

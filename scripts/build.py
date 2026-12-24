@@ -54,6 +54,22 @@ def report_pass_failures(allow_partial: bool = False) -> int:
     are not allowed, else 0."""
     if not _PASS_FAILURES:
         return 0
+    crit = [f for f in _PASS_FAILURES if f[1]]
+    lines = [f"- {'CRITICAL' if c else 'soft'}: {n} — {m}" for n, c, m in _PASS_FAILURES]
+    nl = "\n"
+    log.warning("%d build pass(es) failed (%d critical):%s%s",
+                len(_PASS_FAILURES), len(crit), nl, nl.join(lines))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        try:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write("### Build pass failures" + nl + nl + nl.join(lines) + nl)
+        except OSError:
+            pass
+    if crit and not allow_partial:
+        log.error("Critical build pass failed — refusing to finish (use --allow-partial for a local preview)")
+        return 1
+    return 0
 
 # Directory that contains this script (scripts/) and the project root (one level up)
 _SCRIPT_DIR = Path(__file__).resolve().parent
@@ -1216,7 +1232,7 @@ if __name__ == "__main__":
                     'padding:6px 14px;border-radius:8px;background:rgba(244,131,31,.08);'
                     'border:1px solid rgba(244,131,31,.25);font-family:\'DM Mono\',monospace;'
                     'font-size:.65rem;flex-wrap:wrap;">'
-                    f'<span title="Duplicate (venue_id, date) pairs in CSV" style="color:#f4831f">'
+                    f'<span title="Check-in ids stored on more than one CSV row" style="color:#f4831f">'
                     f'⚠ {_n_dup} duplicate check-in{"s" if _n_dup != 1 else ""}</span>'
                     '</div>'
                 )
@@ -1839,6 +1855,14 @@ if __name__ == "__main__":
                      _ta_meta["trips"], _ta_meta["photos"])
         except Exception as _tae:
             _pass_failed("gen_travel_atlas", _tae)
+
+    # ── Every counter shown twice, recounted from the rows (check_consistency.py) ─
+    # Reads the finished pages, writes consistency.json; never stops the build.
+    try:
+        import check_consistency as _cons
+        _cons.run(args.output_dir, rows, _photos_by_checkin, config_dir)
+    except Exception as _cce:
+        _pass_failed("check_consistency", _cce)
 
     _rc = report_pass_failures(args.allow_partial)
     if _rc:

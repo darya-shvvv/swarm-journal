@@ -6,7 +6,7 @@ import re, sys, io
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-INPUT = 'C:/Users/toouur/.claude/projects/c--Users-toouur-Documents-GitHub-foursquare-dashboard/e571609c-68bc-4a70-9576-8926fb73f1af/tool-results/bqcsfgmdr.txt'
+INPUT = 'C:/Users/dshvvv/.claude/projects/c--Users-toouur-Documents-GitHub-foursquare-dashboard/e571609c-68bc-4a70-9576-8926fb73f1af/tool-results/bqcsfgmdr.txt'
 CITY_FIXES = 'config/city_fixes.json'
 
 # Parse extraction output

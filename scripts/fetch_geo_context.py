@@ -49,7 +49,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 ELEV_URL = "https://api.opentopodata.org/v1/aster30m"
 ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 REVERSE_URL = "https://nominatim.openstreetmap.org/reverse"
-UA = "4sq-dashboard geo-context (+https://github.com/toouur/foursquare-dashboard)"
+UA = "swarm-journal geo-context (+https://github.com/darya-shvvv/swarm-journal)"
 DAILY = "temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,weather_code"
 ARCHIVE_LAG_DAYS = 7          # ERA5 trails real time by ~5 days
 RANGE_GAP_DAYS = 20           # merge needed days closer than this into one request

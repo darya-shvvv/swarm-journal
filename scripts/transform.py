@@ -51,30 +51,27 @@ def _parse_detail(detail: str) -> list[tuple[str, str]]:
     return result
 
 
-def build_blank_city_resolver(review_csv_path: str | Path):
+REVIEW_CSV_NAME = "city_merge_normalized_review.csv"
+
+
+def review_points(review_csv_path: str | Path) -> tuple[dict[str, str], dict[str, list[tuple[float, float, str]]], dict[str, set[str]]]:
+    """Read the reviewed blank-city table (config/city_merge_normalized_review.csv).
+
+    Returns (ts_map, centroids, reviewed):
+      ts_map    — unix ts -> city for the low-volume rows the review listed one by one
+      centroids — country -> [(lat, lng, city)] reviewed points
+      reviewed  — country -> every city name the review knows (NFC, plus what
+                  city_merge.yaml turns those names into)
+    Rows with decision_source BLANK_CITY_INFERRED are the points; rows added by
+    scripts/refresh_city_review.py (review AUTO_ADDED) count the same.
     """
-    Build a callable that infers a city for rows whose city field is blank.
-
-    Two-pass strategy:
-      1. Exact timestamp match — low-volume check-ins have their UTC timestamps
-         stored verbatim in the review CSV, so we can match them precisely.
-      2. Nearest centroid — high-volume check-ins are matched by finding the
-         closest geographic centroid (country-filtered) within MAX_DIST_KM.
-
-    Returns a function: resolve(row) -> str | None
-      row is a dict with keys 'date', 'lat', 'lng', 'country'.
-      Returns the inferred canonical city name, or None if unresolvable.
-    """
-    MAX_DIST_KM = 90  # covers ~99.6 % of blank rows; beyond this, locations are
-                      # genuine remote/open-sea venues that should stay uncategorised
-
     review_csv_path = Path(review_csv_path)
+    ts_map: dict[str, str] = {}
+    centroids: dict[str, list[tuple[float, float, str]]] = defaultdict(list)
+    reviewed: dict[str, set[str]] = defaultdict(set)
     if not review_csv_path.exists():
-        log.warning(
-            "Blank-city review CSV not found at %s — inference disabled",
-            review_csv_path,
-        )
-        return lambda row: None
+        log.warning("Blank-city review CSV not found at %s — inference disabled", review_csv_path)
+        return ts_map, centroids, reviewed
 
     import csv as _csv
     with open(review_csv_path, encoding="utf-8-sig") as fh:
@@ -88,7 +85,6 @@ def build_blank_city_resolver(review_csv_path: str | Path):
     ]
 
     # Pass 1: unix-timestamp -> city  (from low_volume_checkins_detail)
-    ts_map: dict[str, str] = {}
     for r in inferred_rows:
         city = r["resolved_city"]
         for ts_utc, _ in _parse_detail(r.get("low_volume_checkins_detail", "")):
@@ -101,7 +97,6 @@ def build_blank_city_resolver(review_csv_path: str | Path):
                 pass
 
     # Pass 2: country -> list of (lat, lng, city) centroids for nearest-neighbour
-    centroids: dict[str, list[tuple[float, float, str]]] = defaultdict(list)
     for r in inferred_rows:
         try:
             centroids[r["country"]].append(
@@ -110,6 +105,45 @@ def build_blank_city_resolver(review_csv_path: str | Path):
         except (ValueError, TypeError):
             pass
 
+    for _c, _pts in centroids.items():
+        for _a, _b, _city in _pts:
+            reviewed[_c].add(unicodedata.normalize("NFC", _city))
+    # a reviewed raw name may be merged later (Мачулищи -> Machulishchy); the
+    # review CSV sits in the config dir next to city_merge.yaml
+    try:
+        reviewed_merge = load_mappings(review_csv_path.parent).get("city_merge", {})
+    except Exception:  # noqa: BLE001 — a missing/odd config only weakens the filter
+        reviewed_merge = {}
+    for _c in list(reviewed):
+        reviewed[_c] |= {reviewed_merge.get(x, x) for x in reviewed[_c]}
+    return ts_map, centroids, reviewed
+
+
+def build_blank_city_resolver(review_csv_path: str | Path):
+    """
+    Build a callable that infers a city for rows whose city field is blank.
+
+    Two-pass strategy:
+      1. Exact timestamp match — low-volume check-ins have their UTC timestamps
+         stored verbatim in the review CSV, so we can match them precisely.
+      2. Nearest centroid — high-volume check-ins are matched by finding the
+         closest geographic centroid (country-filtered) within MAX_DIST_KM.
+
+    Returns a function: resolve(row, live=None) -> str | None
+      row is a dict with keys 'date', 'lat', 'lng', 'country'.
+      live: live_city_points(rows) - where your real check-ins put each city. They
+      join the review CSV's points, so a city the review never saw (Liege,
+      Eindhoven) can be the nearest one instead of whatever reviewed city lies
+      within reach (Charleroi, Rotterdam).
+      Returns the inferred canonical city name, or None if unresolvable.
+    """
+    MAX_DIST_KM = 90  # covers ~99.6 % of blank rows; beyond this, locations are
+                      # genuine remote/open-sea venues that should stay uncategorised
+
+    ts_map, centroids, reviewed = review_points(review_csv_path)
+    if not centroids and not ts_map:
+        return lambda row, live=None: None
+
     log.info(
         "Blank-city resolver ready: %d ts-mapped, %d centroids across %d countries",
         len(ts_map),
@@ -117,7 +151,7 @@ def build_blank_city_resolver(review_csv_path: str | Path):
         len(centroids),
     )
 
-    def resolve(row: dict) -> str | None:
+    def resolve(row: dict, live: dict | None = None) -> str | None:
         # Pass 1: exact timestamp
         ts = row.get("date", "").strip()
         if ts and ts in ts_map:
@@ -131,17 +165,26 @@ def build_blank_city_resolver(review_csv_path: str | Path):
             return None
 
         country = row.get("country", "")
-        candidates = centroids.get(country, [])
-        if not candidates:
-            return None
-
         best_dist = float("inf")
         best_city = None
-        for clat, clng, ccity in candidates:
+        for clat, clng, ccity in centroids.get(country, []):
             d = _haversine(lat, lng, clat, clng)
             if d < best_dist:
                 best_dist = d
                 best_city = ccity
+
+        # A city the review never saw (Liege, Eindhoven, Amsterdam) wins only where
+        # the review has nothing close and a real check-in of that city is a few km
+        # away; elsewhere the reviewed points decide as before (around Minsk the
+        # review knows every suburb Foursquare would call "Minsk").
+        if best_dist > LIVE_REVIEW_FAR_KM:
+            known = reviewed.get(country, set())
+            near = [(_haversine(lat, lng, a, b), c) for a, b, c in live_near(live, country, lat, lng)
+                    if c not in known]
+            if near:
+                d, c = min(near)
+                if d <= LIVE_NEAR_KM:
+                    return c
 
         return best_city if best_dist <= MAX_DIST_KM else None
 
@@ -162,8 +205,9 @@ def build_blank_city_resolver(review_csv_path: str | Path):
         ts = row.get("date", "").strip()
         return ts_map.get(ts) if ts else None
 
-    # apply_transforms() uses the passes separately: the reviewed exact-ts match
-    # first, the loose 90 km centroid only after this dataset's own neighbours.
+    # The "neighbours" fill (settings.yaml blank_city_fill) uses the passes one by
+    # one: the reviewed exact-ts match first, the loose 90 km centroid only after
+    # this dataset's own neighbours.
     resolve.by_ts = by_ts                       # type: ignore[attr-defined]
     resolve.by_centroid = lambda row: resolve({**row, "date": ""})  # type: ignore[attr-defined]
     resolve.centroid_with_dist = centroid_with_dist                 # type: ignore[attr-defined]
@@ -176,6 +220,71 @@ def build_blank_city_resolver(review_csv_path: str | Path):
 #: metrics.collect_companions() reads them. sync_to_d1.py imports this so the
 #: D1 reconcile patches exactly the same set.
 COMPANION_FIX_FIELDS = ("with_name", "with_id", "overlaps_name", "overlaps_id")
+#: companion_fixes.json key that REMOVES people (comma-separated user ids) from a
+#: check-in's with_* and overlaps_* lists — a friend tagged by mistake that Swarm
+#: will not let you untag. Applied after the overrides above.
+COMPANION_REMOVE_FIELD = "remove_ids"
+#: companion_fixes.json key that REPLACES the check-in's shout text. Unlike the
+#: fields above it is applied whenever present, even empty: "" hides a shout
+#: (e.g. the "with X" text of a mistaken tag).
+COMPANION_SHOUT_FIELD = "shout"
+
+
+def remove_companions(row: dict, ids: str) -> None:
+    """Drop the users in `ids` from row's with_name/with_id and overlaps_name/
+    overlaps_id, keeping the name↔id pairs aligned. A list whose names and ids do
+    not line up is left alone (removing by position would hit the wrong person).
+    An emptied overlaps_id keeps the "-" sentinel ("checked, nobody")."""
+    drop = {i.strip() for i in (ids or "").split(",") if i.strip()}
+    if not drop:
+        return
+    for name_f, id_f in (("with_name", "with_id"), ("overlaps_name", "overlaps_id")):
+        id_list = [i.strip() for i in (row.get(id_f) or "").split(",") if i.strip() and i.strip() != "-"]
+        if not drop.intersection(id_list):
+            continue
+        names = [n.strip() for n in (row.get(name_f) or "").replace(" ,", ",").split(",") if n.strip()]
+        if len(names) != len(id_list):
+            continue
+        kept = [(n, i) for n, i in zip(names, id_list) if i not in drop]
+        row[name_f] = ", ".join(n for n, _ in kept)
+        row[id_f] = ", ".join(i for _, i in kept) or ("-" if id_f == "overlaps_id" else "")
+
+
+#: Row key set by apply_transforms on a check-in whose companions an alias rewrote,
+#: so sync_to_d1.py can reconcile exactly those rows in D1.
+COMPANION_ALIASED_KEY = "_companion_aliased"
+# set on a row whose EMPTY category (a venue Foursquare deleted) was filled by its
+# venue_category_fixes pin; sync_to_d1 reconciles those rows' category in D1
+CATEGORY_FILLED_KEY = "_category_filled"
+
+
+def merge_companion_aliases(row: dict, aliases: dict) -> bool:
+    """Rewrite secondary Swarm accounts to one person (companion_aliases.json:
+    {alias user id: {"id": canonical id, "name": display name}}) in with_*,
+    created_by_* and overlaps_*. A list whose names and ids do not line up is left
+    alone; a person listed twice after the rewrite is kept once. True if changed."""
+    if not aliases:
+        return False
+    changed = False
+    for name_f, id_f in (("with_name", "with_id"), ("overlaps_name", "overlaps_id"),
+                         ("created_by_name", "created_by_id")):
+        id_list = [i.strip() for i in (row.get(id_f) or "").split(",") if i.strip() and i.strip() != "-"]
+        if not any(i in aliases for i in id_list):
+            continue
+        names = [n.strip() for n in (row.get(name_f) or "").replace(" ,", ",").split(",") if n.strip()]
+        if len(names) != len(id_list):
+            continue
+        out: list[tuple[str, str]] = []
+        for n, i in zip(names, id_list):
+            a = aliases.get(i)
+            if isinstance(a, dict) and a.get("id"):
+                n, i = a.get("name") or n, str(a["id"])
+            if i not in {x for _, x in out}:
+                out.append((n, i))
+        row[name_f] = ", ".join(n for n, _ in out)
+        row[id_f] = ", ".join(i for _, i in out)
+        changed = True
+    return changed
 
 
 def load_mappings(config_dir: str | Path = "config") -> dict[str, Any]:
@@ -201,12 +310,16 @@ def load_mappings(config_dir: str | Path = "config") -> dict[str, Any]:
     city_fixes    = _load_file("city_fixes.json")   # per-timestamp city overrides
     venue_fixes   = _load_file("venue_fixes.json")  # per-venue_id city/country overrides
     companion_fixes = _load_file("companion_fixes.json")  # per-checkin_id companion overrides
+    companion_aliases = {k: v for k, v in _load_file("companion_aliases.json").items()
+                         if not k.startswith("_")}  # second Swarm accounts -> one person
     venue_category_fixes = _load_file("venue_category_fixes.json")  # per-venue_id category overrides
     city_merge    = _load_file("city_merge.yaml")
     cats_raw      = _load_file("categories.json")
-    # Raw local-language country spellings → canonical English name.
+    # Raw local-language country spellings -> canonical English name.
     country_aliases = {k: v for k, v in _load_file("country_aliases.json").items()
                        if not k.startswith("_")}
+    settings_path = config_dir / "settings.yaml"
+    settings = (yaml.safe_load(settings_path.read_text(encoding="utf-8")) or {}) if settings_path.exists() else {}
 
     return {
         "country_fixes":   country_fixes,
@@ -217,14 +330,19 @@ def load_mappings(config_dir: str | Path = "config") -> dict[str, Any]:
         "straddle_venues": {k: v for k, v in _load_file("straddle_venues.json").items() if not k.startswith("_")},
         "day_skip_venues": {k for k in _load_file("day_skip_venues.json") if not k.startswith("_")},
         "companion_fixes": companion_fixes,
+        "companion_aliases": companion_aliases,
         "venue_category_fixes": {k: (v.get("category") if isinstance(v, dict) else v)
                                  for k, v in venue_category_fixes.items() if not k.startswith("_")},
         "city_merge":      city_merge,
         "country_aliases": country_aliases,
+        # how a blank city is filled: "review" (default) or "neighbours", see apply_transforms
+        "blank_city_fill": settings.get("blank_city_fill") or "review",
         "category_groups": cats_raw.get("category_groups", {}),
         "explorer_groups": cats_raw.get("explorer_groups", {}),
     }
 
+
+# ── Blank cities from the dataset's own neighbours ─────────────────────────────
 
 NEIGHBOUR_MAX_KM = 8.0          # same scale as upstream's blank-fix radii (5.5 / 8 km)
 NEIGHBOUR_MAX_GAP_S = 6 * 3600
@@ -407,6 +525,8 @@ GENERIC_CITY_NAMES = frozenset({
 })
 GENERIC_MERGE_KM = 50
 LIVE_CITY_MIN = 2
+LIVE_NEAR_KM = 3.0         # a real check-in this close names the place
+LIVE_REVIEW_FAR_KM = 15.0  # ...when no reviewed point is within this
 
 
 LivePoints = dict[str, dict[tuple[int, int], list[tuple[float, float, str]]]]
@@ -460,19 +580,26 @@ def apply_transforms(
     in-place. Returns the same list for convenience.
 
     Pass blank_city_resolver=build_blank_city_resolver(path) to fill in
-    blank city fields using coordinate + timestamp inference.
+    blank city fields using coordinate + timestamp inference. settings.yaml
+    `blank_city_fill` picks the method:
+      review     (default) the reviewed table decides, real check-ins only where it
+                 has nothing close — for an archive whose blanks were reviewed;
+      neighbours the check-ins around it decide (_fill_blank_from_neighbours), the
+                 reviewed table is the last resort — for a young, dense archive.
     """
     country_fixes = mappings.get("country_fixes", {})
     city_fixes    = mappings.get("city_fixes", {})
     venue_fixes   = mappings.get("venue_fixes", {})
     companion_fixes = mappings.get("companion_fixes", {})
+    companion_aliases = mappings.get("companion_aliases", {})
     venue_category_fixes = mappings.get("venue_category_fixes", {})
     city_merge    = mappings.get("city_merge", {})
     country_aliases = mappings.get("country_aliases", {})
+    by_neighbours = mappings.get("blank_city_fill") == "neighbours"
 
     blank_filled  = 0
     malformed_dates = 0
-
+    pending: list[int] = []          # blank cities, inferred once every real city is known
     generic: list[int] = []          # merged from a generic name ("Downtown"), checked by distance
 
     for _idx, row in enumerate(rows):
@@ -492,6 +619,14 @@ def apply_transforms(
             for _f in COMPANION_FIX_FIELDS:
                 if cfix.get(_f):
                     row[_f] = cfix[_f]
+            if cfix.get(COMPANION_REMOVE_FIELD):
+                remove_companions(row, cfix[COMPANION_REMOVE_FIELD])
+            if isinstance(cfix.get(COMPANION_SHOUT_FIELD), str):
+                row["shout"] = cfix[COMPANION_SHOUT_FIELD]
+        # One person, two Swarm accounts (companion_aliases.json) — after the
+        # per-check-in fixes, so a fix may name either account.
+        if merge_companion_aliases(row, companion_aliases):
+            row[COMPANION_ALIASED_KEY] = "1"
 
         # Per-venue category (venue_category_fixes.json): Foursquare's own
         # category is sometimes the wrong kind of place (Суперпрод, a corner
@@ -506,6 +641,7 @@ def apply_transforms(
             # no longer be edited there: then the pin is also the category shown.
             if not (row.get("category") or "").strip():
                 row["category"] = vcat
+                row[CATEGORY_FILLED_KEY] = "1"
 
         # Per-venue override (venue_fixes.json) — HIGHEST priority. A single
         # venue_id entry pins city/country for every check-in at that venue,
@@ -528,9 +664,6 @@ def apply_transforms(
         # returned by Foursquare for some check-ins → canonical "Turkey")
         if row.get("country") == "Türkiye":
             row["country"] = "Turkey"
-        # Foursquare returns Belarus in its local spelling for some venues.
-        if row.get("country") == "Беларусь":
-            row["country"] = "Belarus"
         # Every other local spelling (Россия, Republica Moldova, Ўзбекистон, …)
         # via config/country_aliases.json.
         _c = (row.get("country") or "").strip()
@@ -561,19 +694,7 @@ def apply_transforms(
         city_normalised = city.replace("\u2019", "'").replace("\u2018", "'")
 
         if not city and blank_city_resolver is not None:
-            # Infer city for blank-city rows from coordinates / timestamp
-            _by_ts = getattr(blank_city_resolver, "by_ts", blank_city_resolver)
-            inferred = _by_ts(row)
-            if inferred:
-                inferred = unicodedata.normalize("NFC", inferred)
-                # Also run city_merge on the inferred name — the review CSV may
-                # store raw Foursquare values (Cyrillic, RSQM apostrophes, variants)
-                # that still need normalising, e.g. "Мачулищи" → "Machulishchy".
-                inferred_norm = inferred.replace("\u2019", "'").replace("\u2018", "'")
-                row["city"] = city_merge.get(inferred_norm,
-                              city_merge.get(inferred, inferred))
-                blank_filled += 1
-                row["city_inferred"] = "1"
+            pending.append(_idx)     # inferred below, against every real city
         elif city_normalised in city_merge:
             row["city"] = city_merge[city_normalised]
             if city_normalised.lower() in GENERIC_CITY_NAMES:
@@ -589,11 +710,12 @@ def apply_transforms(
         if ts and not ts.lstrip("-").isdigit():
             malformed_dates += 1
 
-    if generic:
-        # "Downtown" -> Cairo holds in Cairo; downtown Alexandria goes back to blank
-        # and is inferred from its neighbours like any blank row.
+    if blank_city_resolver is not None and (pending or generic):
         live = live_city_points(rows, skip=set(generic))
+        by_ts = getattr(blank_city_resolver, "by_ts", blank_city_resolver)
+        resolve_one = (lambda row, _live: by_ts(row)) if by_neighbours else blank_city_resolver
         for i in generic:
+            # "Downtown" -> Cairo holds in Cairo; downtown Alexandria is inferred instead.
             r = rows[i]
             try:
                 la, ln = float(r["lat"]), float(r["lng"])
@@ -603,8 +725,23 @@ def apply_transforms(
                     if c == r["city"]]
             if not near or min(near) > GENERIC_MERGE_KM:
                 r["city"] = ""
+                if not by_neighbours:
+                    pending.append(i)
+        for i in pending:
+            row = rows[i]
+            inferred = resolve_one(row, live)
+            if inferred:
+                inferred = unicodedata.normalize("NFC", inferred)
+                # Also run city_merge on the inferred name — the review CSV may
+                # store raw Foursquare values (Cyrillic, RSQM apostrophes, variants)
+                # that still need normalising, e.g. "Мачулищи" → "Machulishchy".
+                inferred_norm = inferred.replace("\u2019", "'").replace("\u2018", "'")
+                row["city"] = city_merge.get(inferred_norm,
+                              city_merge.get(inferred, inferred))
+                blank_filled += 1
+                row["city_inferred"] = "1"
 
-    if blank_city_resolver is not None:
+    if blank_city_resolver is not None and by_neighbours:
         blank_filled += _fill_blank_from_neighbours(
             rows, getattr(blank_city_resolver, "by_centroid", None), city_merge,
             getattr(blank_city_resolver, "centroid_with_dist", None))

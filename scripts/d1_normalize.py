@@ -7,8 +7,10 @@ without this D1 would disagree with the HTML: search shows raw names and the
 index drill-down (/api/feed?country=… / ?city=…) misses rows.
 
 Check-ins go through exactly the build's transform (country/city/venue fixes,
-city_merge, blank-city inference). Tips and list venues have no timestamp key,
-so they get the string-level part only: country aliases + city_merge.
+city_merge, blank-city inference). Tips, list venues and venue
+diffs have no timestamp key: a venue pinned in venue_fixes.json takes its pin, a venue
+with check-ins takes their place (pass `visited`), anything else gets the string-level
+part: country aliases + city_merge. The pages follow the same rule.
 """
 from __future__ import annotations
 
@@ -48,3 +50,15 @@ def normalize_city(name, config_dir: str | Path = DEFAULT_CONFIG_DIR):
     city = unicodedata.normalize("NFC", name.strip())
     key = city.replace("’", "'").replace("‘", "'")
     return city_merge.get(key, city_merge.get(city, city))
+
+
+def normalize_place(venue_id, city, country, visited: dict | None = None,
+                    config_dir: str | Path = DEFAULT_CONFIG_DIR) -> tuple:
+    """(city, country) the site shows for a venue: its pin, else the place of its
+    check-ins (`visited`: venue_id -> {"city", "country"}), else the raw names
+    through the string rules."""
+    vid = (venue_id or "").strip()
+    pin = _mappings(str(Path(config_dir))).get("venue_fixes", {}).get(vid) or {}
+    seen = (visited or {}).get(vid) or {}
+    return (pin.get("city") or seen.get("city") or normalize_city(city, config_dir),
+            pin.get("country") or seen.get("country") or normalize_country(country, config_dir))

@@ -66,8 +66,8 @@ CHECKINS_API = "https://api.foursquare.com/v2/users/self/checkins"
 API_V = "20231201"
 
 # The CSV is written back with ITS OWN header (whatever columns the file has): a
-# fixed 17-column list dropped checkin_id & co from the whole file in the other
-# dashboard (2026-12-22), and its D1 sync then pruned every venue as an orphan.
+# fixed 17-column list here once dropped checkin_id & co from the whole file
+# (2026-12-22), and the D1 sync that followed pruned every venue as an orphan.
 
 
 def resolve_token(cli_token: str | None) -> str:
@@ -89,8 +89,8 @@ def fetch_venue_via_checkin(token: str, venue_id: str, timestamps: list[int]) ->
                 CHECKINS_API,
                 params={
                     "oauth_token": token, "v": API_V,
-                    "limit": 50,
-                    "beforeTimestamp": ts + 1,
+                    "limit": "50",
+                    "beforeTimestamp": str(ts + 1),
                 },
                 timeout=30,
             )
