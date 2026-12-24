@@ -319,7 +319,7 @@ a{color:inherit;}
 
 <div id="heatmapTip" class="heatmap-tooltip"></div>
 
-<div id="anomaly-widget" style="display:flex;gap:12px;align-items:center;padding:6px 14px;border-radius:8px;background:rgba(244,131,31,.08);border:1px solid rgba(244,131,31,.25);font-family:'DM Mono',monospace;font-size:.65rem;flex-wrap:wrap;"><span title="Duplicate (venue_id, date) pairs in CSV" style="color:#f4831f">⚠ 1 duplicate check-in</span></div>
+<div id="anomaly-widget" style="display:flex;gap:12px;align-items:center;padding:6px 14px;border-radius:8px;background:rgba(244,131,31,.08);border:1px solid rgba(244,131,31,.25);font-family:'DM Mono',monospace;font-size:.65rem;flex-wrap:wrap;"><span title="Check-in ids stored on more than one CSV row" style="color:#f4831f">⚠ 1 duplicate check-in</span></div>
 
 <div class="grid" id="statGrid" data-active="overview">
 <script>document.getElementById('statGrid').dataset.active=(function(){const h=({weather:'movement',heights:'movement'})[(location.hash||'').slice(1)]||(location.hash||'').slice(1);return ['overview','time','places','movement','people','words','data'].includes(h)?h:'overview';})();</script>
