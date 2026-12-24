@@ -100,14 +100,14 @@ td.d{font-family:'DM Mono',monospace;font-size:.72rem;}
 <div id="out"><p class="note">Loading…</p></div>
 </div>
 <script>
-const VER = "7ef4dafd", COVERS = {"2025": "https://pub-ef0c742e8c7e437ea1081cd9a05586cd.r2.dev/pix/t/1413067054_AETdTgU1KIt69gO5UfQPS6b5HBesz0kUHm67sFLP80I.jpg", "2026": "https://pub-ef0c742e8c7e437ea1081cd9a05586cd.r2.dev/pix/t/1413067054_ybG02oyxGiSFLtSknkWV3YGOIAjAcLa44yYf5NzrD2o.jpg"};
+const VER = "279425e8", COVERS = {"2025": "https://pub-ef0c742e8c7e437ea1081cd9a05586cd.r2.dev/pix/t/1413067054_AETdTgU1KIt69gO5UfQPS6b5HBesz0kUHm67sFLP80I.jpg", "2026": "https://pub-ef0c742e8c7e437ea1081cd9a05586cd.r2.dev/pix/t/1413067054_ybG02oyxGiSFLtSknkWV3YGOIAjAcLa44yYf5NzrD2o.jpg"};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const fmt = n => n == null ? '—' : Number(n).toLocaleString('en-US');
 const ROWS = [
   ['checkins', 'Check-ins'], ['days', 'Active days'], ['per_day', 'Check-ins per active day'],
   ['venues', 'Venues'], ['new_venues', 'New venues'], ['cities', 'Cities'], ['new_cities', 'New cities'],
   ['countries', 'Countries'], ['trips', 'Trips started'], ['trip_days', 'Days on trips'],
-  ['farthest_km', 'Farthest day (km)'], ['rg_km', 'Radius of gyration (km)'], ['home_pct', 'At home city (%)'],
+  ['farthest_km', 'Farthest from home (km)'], ['rg_km', 'Radius of gyration (km)'], ['home_pct', 'At home city (%)'],
   ['companions', 'Companions'], ['shouts', 'Shouts'], ['photos', 'Photos'], ['reconstructed', 'Reconstructed']
 ];
 const WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
