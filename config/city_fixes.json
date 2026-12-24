@@ -129,7 +129,7 @@
   "1716166425": "Vitebsk Region",
   "1765494629": "Vitebsk Region",
   "1767057041": "Vitebsk Region",
-  "1772145633": "Vitebsk Region",
+  "1772145633": "Sentsyury",
   "1772496574": "Vitebsk Region",
 
   "_comment_muravnichi": "АЗС Белнефтехим (deep Belarus, misassigned to Smolensk Region) → Muravnichi",
@@ -272,7 +272,8 @@
   "1777068066": "Tolochyn",
 
   "_comment_russia_transit_2026": "2026-04 Russia transit: blank-city rows GPS-resolved",
-  "1777072017": "Smolensk Region",
+  "1777072017": "Buda",
   "1777085330": "Gagarin",
-  "1777096904": "Moscow"
+  "1777096904": "Moscow",
+  "1772147203": "Buda"
 }

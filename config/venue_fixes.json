@@ -1,6 +1,6 @@
 {
   "_comment": "Per-venue (Foursquare venue_id) city/country overrides, applied with highest priority in transform.py — one entry covers all past and future check-ins at that venue. Use for gateway venues (border crossings, airports) whose Foursquare city/country disagree.",
-  "4e2309a7ae6015b212b5d705": {"city": "Vitebsk Region", "country": "Belarus", "_note": "Граница Беларусь — Россия (M1, Belarusian side); same convention as the Vitebsk Region block in city_fixes.json"},
+  "4e2309a7ae6015b212b5d705": {"city": "Sentsyury", "country": "Belarus", "_note": "Граница Беларусь — Россия (M1, Belarusian side); same convention as the Vitebsk Region block in city_fixes.json"},
   "537e0d76498e01f67611d42e": {"city": "Pryluky", "country": "Belarus", "_note": "Озеро Графское (Прилуки): Pryluky (Chapski estate) — Foursquare pins/labels this venue wrong"},
   "6ad36bad02efa57c920add98": {"city": "Pryluky", "country": "Belarus", "_note": "Заезжий дом XIX века (Foursquare city 'Podgai'): Pryluky (Chapski estate) — Foursquare pins/labels this venue wrong"},
   "517d3186e4b0b45daaa8e881": {"city": "Pryluky", "country": "Belarus", "_note": "Храм Рождества Пресвятой Богородицы (point on the edge of Minsk): Pryluky (Chapski estate) — Foursquare pins/labels this venue wrong"},
@@ -43,5 +43,7 @@
   "64c8e2b7ecca7117f1b81bc8": {"city": "Pushkin", "country": "Russia", "_note": "Манна Лютеранская Трапезная (was Saint Petersburg)"},
   "4d986aa761a3a1cd4ad6cc42": {"city": "Zarechye", "country": "Belarus", "_note": "Заславское водохранилище (was Minsk)"},
   "535d3a72498e3be0ff81dbe3": {"city": "Zarechye", "country": "Belarus", "_note": "Минское море (пляж #3) (was Minsk)"},
-  "4ff98713e4b01a84ee9daef4": {"city": "Zarechye", "country": "Belarus", "_note": "4 Пляж Минское море (was Minsk District)"}
+  "4ff98713e4b01a84ee9daef4": {"city": "Zarechye", "country": "Belarus", "_note": "4 Пляж Минское море (was Minsk District)"},
+  "4e7c76c6aeb7527f4d1bc2f6": {"city": "Pskov", "country": "Russia", "_note": "ТНК (was Pskov Region)"},
+  "4d3abec1cc48224b4e18404f": {"city": "Buda", "country": "Russia", "_note": "Пункт пограничного контроля РФ (was Smolensk Region)"}
 }
