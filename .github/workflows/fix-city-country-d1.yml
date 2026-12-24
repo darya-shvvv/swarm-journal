@@ -1,0 +1,63 @@
+# .github/workflows/fix-city-country-d1.yml
+#
+# UPDATE every D1 check-in whose city / country differs from what the normalization
+# rules (config/venue_fixes.json, city_fixes.json, country_fixes.json, city_merge.yaml)
+# compute now, so search and feed show the same city as the pages. Only the rows that
+# differ are written; nothing is inserted or deleted.
+#
+# Runs on a push to main that touches one of those rules, or by hand.
+#
+# Required repository secrets: DATA_REPO_PAT, CF_D1_TOKEN, CF_ACCOUNT_ID, CF_D1_DATABASE_ID
+
+name: Fix city/country in D1
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "config/city_merge.yaml"
+      - "config/city_fixes.json"
+      - "config/country_fixes.json"
+      - "config/venue_fixes.json"
+      - "config/city_merge_normalized_review.csv"
+      - "scripts/transform.py"
+
+jobs:
+  fix-city-country:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: darya-shvvv/foursquare-data
+          token: ${{ secrets.DATA_REPO_PAT }}
+          path: private-data
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fix city/country in D1
+        env:
+          CF_D1_TOKEN:       ${{ secrets.CF_D1_TOKEN }}
+          CF_ACCOUNT_ID:     ${{ secrets.CF_ACCOUNT_ID }}
+          CF_D1_DATABASE_ID: ${{ secrets.CF_D1_DATABASE_ID }}
+        run: |
+          if [ -z "$CF_D1_TOKEN" ]; then
+            echo "CF_D1_TOKEN not set — cannot run."
+            exit 1
+          fi
+          python scripts/sync_to_d1.py \
+            --csv  private-data/checkins.csv \
+            --tips private-data/tips.json \
+            --fix-city-country
