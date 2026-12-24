@@ -75,7 +75,7 @@
     "cities": [
       "Minsk",
       "Hrodna",
-      "Valozhyn"
+      "Novaye Kozinava"
     ],
     "tags": [],
     "top_cats": [
@@ -200,7 +200,7 @@
       "Minsk",
       "Hrodna",
       "Lobok",
-      "Valozhyn",
+      "Novaye Kozinava",
       "Vitebsk",
       "Podborovye",
       "Pskov",
@@ -727,12 +727,12 @@
       "Belarus"
     ],
     "cities": [
-      "Saint Petersburg",
       "Minsk",
+      "Saint Petersburg",
       "Vyborg",
       "Peterhof",
-      "Kronshtadt",
       "Pushkin",
+      "Kronshtadt",
       "Lomonosov",
       "Hrodna",
       "Domoshany",
@@ -740,7 +740,7 @@
       "Orsha",
       "Vitebsk",
       "Pskov",
-      "Zaplyusye",
+      "Tolmachevo",
       "Opochka"
     ],
     "tags": [],
@@ -864,7 +864,7 @@
     "cities": [
       "Minsk",
       "Hrodna",
-      "Valozhyn"
+      "Novaye Kozinava"
     ],
     "tags": [],
     "top_cats": [
@@ -988,7 +988,7 @@
     "cities": [
       "Minsk",
       "Hrodna",
-      "Valozhyn"
+      "Novaye Kozinava"
     ],
     "tags": [],
     "top_cats": [
@@ -1609,7 +1609,8 @@
     ],
     "cities": [
       "Maladzyechna",
-      "Minsk"
+      "Minsk",
+      "Zarechye"
     ],
     "tags": [],
     "top_cats": [
@@ -1679,7 +1680,7 @@
       "Urgench",
       "Minsk",
       "Smolensk Region",
-      "Tolochyn",
+      "Muravnichi",
       "Vitebsk Region",
       "Gagarin"
     ],
@@ -1805,7 +1806,7 @@
       "Hrodna",
       "Minsk",
       "Lida",
-      "Valozhyn"
+      "Novaye Kozinava"
     ],
     "tags": [],
     "top_cats": [
@@ -1868,7 +1869,7 @@
       "Hrodna",
       "Minsk",
       "Lavno",
-      "Valozhyn"
+      "Novaye Kozinava"
     ],
     "tags": [],
     "top_cats": [
@@ -1936,7 +1937,7 @@
       "Zhodzina",
       "Orsha",
       "Vitebsk",
-      "Zaplyusye"
+      "Tolmachevo"
     ],
     "tags": [],
     "top_cats": [
