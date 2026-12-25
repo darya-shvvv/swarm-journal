@@ -737,11 +737,12 @@
       "Hrodna",
       "Domoshany",
       "Lobok",
-      "Orsha",
       "Vitebsk",
       "Pskov",
       "Tolmachevo",
-      "Opochka"
+      "Opochka",
+      "Yezyaryshcha",
+      "Orsha"
     ],
     "tags": [],
     "top_cats": [
@@ -1933,12 +1934,13 @@
     "cities": [
       "Saint Petersburg",
       "Minsk",
-      "Pskov",
       "Lobok",
+      "Pskov",
       "Zhodzina",
       "Orsha",
       "Vitebsk",
-      "Tolmachevo"
+      "Tolmachevo",
+      "Yezyaryshcha"
     ],
     "tags": [],
     "top_cats": [
@@ -2135,6 +2137,7 @@
       "Khimki",
       "Butuceni",
       "Sentsyury",
+      "Buda",
       "Trebujeni",
       "Brănești"
     ],
@@ -2326,7 +2329,8 @@
       "Polotsk",
       "Opochka",
       "Pskov",
-      "Lobok"
+      "Lobok",
+      "Yezyaryshcha"
     ],
     "tags": [],
     "top_cats": [
