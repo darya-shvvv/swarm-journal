@@ -23,6 +23,7 @@ on:
       - "config/city_fixes.json"
       - "config/country_fixes.json"
       - "config/venue_fixes.json"
+      - "config/border_sides.json"
       - "config/city_merge_normalized_review.csv"
       - "scripts/transform.py"
 

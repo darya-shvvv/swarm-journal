@@ -145,7 +145,6 @@
   "1723977548": "Atolino",
 
   "_comment_urgench_khiva_2026": "2026-04-26/27 Urgench+Khiva trip: blank/corrupt city rows",
-  "1777162260": "Urgench",
   "1777162277": "Urgench",
   "1777197493": "Urgench",
   "1777201791": "Urgench",
@@ -255,7 +254,6 @@
   "1776867383": "Minsk",
   "1776924952": "Minsk",
   "1777011321": "Minsk",
-  "1778039188": "Minsk",
   "1778043345": "Minsk",
   "1778045888": "Minsk",
   "1778071442": "Minsk",
@@ -272,8 +270,6 @@
   "1777068066": "Tolochyn",
 
   "_comment_russia_transit_2026": "2026-04 Russia transit: blank-city rows GPS-resolved",
-  "1777072017": "Buda",
   "1777085330": "Gagarin",
-  "1777096904": "Moscow",
-  "1772147203": "Buda"
+  "1777096904": "Moscow"
 }
