@@ -201,7 +201,7 @@
       "Hrodna",
       "Lobok",
       "Novaye Kozinava",
-      "Vitebsk",
+      "Khamyakova",
       "Podborovye",
       "Pskov",
       "Dolostsy"
@@ -1743,7 +1743,8 @@
     ],
     "cities": [
       "Mogilev",
-      "Minsk"
+      "Minsk",
+      "Smilavichy"
     ],
     "tags": [],
     "top_cats": [
