@@ -45,5 +45,7 @@
   "535d3a72498e3be0ff81dbe3": {"city": "Zarechye", "country": "Belarus", "_note": "Минское море (пляж #3) (was Minsk)"},
   "4ff98713e4b01a84ee9daef4": {"city": "Zarechye", "country": "Belarus", "_note": "4 Пляж Минское море (was Minsk District)"},
   "4e7c76c6aeb7527f4d1bc2f6": {"city": "Pskov", "country": "Russia", "_note": "ТНК (was Pskov Region)"},
-  "4d3abec1cc48224b4e18404f": {"city": "Buda", "country": "Russia", "_note": "Пункт пограничного контроля РФ (was Smolensk Region)"}
+  "4d3abec1cc48224b4e18404f": {"city": "Buda", "country": "Russia", "_note": "Пункт пограничного контроля РФ (was Smolensk Region)"},
+  "511fbcaae4b049e1f9ac1631": {"city": "Smilavichy", "country": "Belarus", "_note": "Магистраль М4 Минск—Могилёв (was Minsk; nearest settlement)"},
+  "501a6ed9e4b07d93d2a6d9a4": {"city": "Khamyakova", "country": "Belarus", "_note": "Белоруснефть (was Vitebsk; nearest settlement)"}
 }
