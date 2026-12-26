@@ -369,7 +369,7 @@ jobs:
           git add -A -- 'site-*.css' sw.js manifest.webmanifest feed.xml feed.json map_data.json routes.json guide.html shouts.html years.html 'year-*.html' 'country-*.html'
           # venue dossiers, compare, life, per-country logs, sitemap (2026-10 refresh)
           # each pattern on its own, so one page that was not built cannot fail the commit
-          for g in venue.html 'venue_data_*.json' venues_data.json compare.html year_facts.json life.html life_data.json 'country_ck_*.json' 'city-*.html' 'city_ck_*.json' 'bnd_*.json' routes_months.json 'routes_m_*.json' sitemap.xml 404.html og-card.png regions-map.json history-points.json 'list_venues_*.json' 'comp_ci_*.json' photos_data.json consistency.json; do
+          for g in venue.html 'venue_data_*.json' venues_data.json compare.html year_facts.json life.html life_data.json 'country_ck_*.json' 'city-*.html' 'city_ck_*.json' 'bnd_*.json' routes_months.json 'routes_m_*.json' sitemap.xml 404.html og-card.png regions-map.json history-points.json 'list_venues_*.json' 'comp_ci_*.json' photos_data.json consistency.json 'closed-*.js'; do
             ls $g >/dev/null 2>&1 && git add -A -- "$g" || true
           done
           # Per-trip check-in shards fetched by trips.html on demand (-A also
@@ -386,6 +386,10 @@ jobs:
             cp "$RUNNER_TEMP/trip_names_healed.json" config/trip_names.json
             git add config/trip_names.json
           fi
+
+          # A built file missing from the lists above would be a 404 on the site.
+          LEFT=$(git ls-files --others --exclude-standard -- ':(glob)*.html' ':(glob)*.js' ':(glob)*.json' ':(glob)*.css' ':(glob)*.png' ':(exclude)lists.html' ':(exclude)ratings.html' | tr '\n' ' ')
+          if [ -n "$LEFT" ]; then echo "::warning::built but not published: $LEFT"; fi
 
           if git diff --cached --quiet; then
             echo "Nothing to commit."
