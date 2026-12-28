@@ -47,5 +47,15 @@
   "4e7c76c6aeb7527f4d1bc2f6": {"city": "Pskov", "country": "Russia", "_note": "ТНК (was Pskov Region)"},
   "4d3abec1cc48224b4e18404f": {"city": "Buda", "country": "Russia", "_note": "Пункт пограничного контроля РФ (was Smolensk Region)"},
   "511fbcaae4b049e1f9ac1631": {"city": "Smilavichy", "country": "Belarus", "_note": "Магистраль М4 Минск—Могилёв (was Minsk; nearest settlement)"},
-  "501a6ed9e4b07d93d2a6d9a4": {"city": "Khamyakova", "country": "Belarus", "_note": "Белоруснефть (was Vitebsk; nearest settlement)"}
+  "501a6ed9e4b07d93d2a6d9a4": {"city": "Khamyakova", "country": "Belarus", "_note": "Белоруснефть (was Vitebsk; nearest settlement)"},
+  "5079c6a8e4b07d24b09c30f2": {"lat": 53.893278, "lng": 27.512977, "_note": "Лермонтова 43: exact point, the API blurs private homes (2026-12-28)"},
+  "5099697de4b075aab8948038": {"lat": 53.948847, "lng": 27.676174, "_note": "Шафарнянская 6: exact point, the API blurs private homes (2026-12-28)"},
+  "5dcf9a04dd2e2c00084f75a6": {"lat": 55.788932, "lng": 37.612915, "_note": "Октябрьская 33: exact point, the API blurs private homes (2026-12-28)"},
+  "68111f778e9d0104e8340eb0": {"lat": 53.643417, "lng": 23.857619, "_note": "Химиков 3А: exact point, the API blurs private homes (2026-12-28)"},
+  "6825aa846b83ff4dce6fdff4": {"lat": 53.639837, "lng": 23.848944, "_note": "Вишневецкая, 6: exact point, the API blurs private homes (2026-12-28)"},
+  "67caa6f14888146d55ae45f0": {"lat": 53.699669, "lng": 23.854785, "_note": "Тавлая 30: exact point, the API blurs private homes (2026-12-28)"},
+  "6649d994907ded0712db4d11": {"lat": 55.882435, "lng": 37.417765, "_note": "Молодёжная 10: exact point, the API blurs private homes (2026-12-28)"},
+  "681e0a63259ec4538f65febc": {"lat": 53.669021, "lng": 23.80451, "_note": "Поповича, 20: exact point, the API blurs private homes (2026-12-28)"},
+  "6a084e6c626b4e6a22f4982c": {"lat": 53.881056, "lng": 30.265849, "_note": "Челюскинцев, 170А: exact point, the API blurs private homes (2026-12-28)"},
+  "699748e4e6d4dd7f75e4f96f": {"lat": 53.944478, "lng": 27.636585, "_note": "Калиновского, 81: exact point, the API blurs private homes (2026-12-28)"}
 }
