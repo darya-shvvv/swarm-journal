@@ -71,39 +71,39 @@ header .sub{margin-top:8px;font-family:'DM Mono',monospace;font-size:0.72rem;let
 .card-title{font-family:'DM Mono',monospace;font-size:0.62rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 .card-title em{color:var(--muted);font-style:normal;text-transform:none;letter-spacing:.02em;font-size:1.12em;}
 /* ── TEMPERATURE HUNTER ── */
-.th-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
-.th-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;}
-.th-k{font-family:'DM Mono',monospace;font-size:0.58rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);}
-.th-v{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;line-height:1;}
-.th-v small{font-size:0.95rem;opacity:.6;font-weight:400;margin-left:2px;}
-.th-bar i{position:absolute;top:-1px;bottom:-1px;width:1px;background:var(--bg);opacity:.9;}
-.th-scale{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:0.54rem;color:var(--muted);margin-top:2px;}
-.th-peak .th-v{color:#b9a7ff;}
-.th-peak .th-bar span{background:linear-gradient(90deg,#7fd1a3,#b9a7ff,#e8e2ff);}
-.th-peak .th-b.on{background:rgba(185,167,255,.12);border-color:rgba(185,167,255,.45);}
-.th-cont{display:grid;grid-template-columns:96px 1fr auto;gap:4px 10px;align-items:center;font-size:0.74rem;padding:6px 0;border-bottom:1px solid var(--border);}
-.th-cont:last-child{border-bottom:0;}
-.th-cont .c{font-family:'DM Mono',monospace;font-size:0.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
-.th-cont .bar{height:6px;border-radius:4px;background:var(--card2);overflow:hidden;}
-.th-cont .bar span{display:block;height:100%;background:linear-gradient(90deg,#7fd1a3,#b9a7ff);}
+.th-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.th-p{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:18px 20px;min-width:0;}
+.th-heat{--c:var(--heat);--g:linear-gradient(90deg,#e8b86d,#f08a4b,#e0453a);}
+.th-cold{--c:var(--cold);--g:linear-gradient(90deg,#9fe3dc,#6db6ff,#3d6fe0);}
+.th-peak{--c:var(--peak);--g:linear-gradient(90deg,#7fd1a3,#b9a7ff);}
+.th-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;}
+.th-k{font-size:.84rem;font-weight:600;color:var(--text);}
+.th-left{font-size:.76rem;color:var(--text2);}
+.th-v{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;line-height:1;color:var(--c);margin-top:12px;}
+.th-v small{font-size:1.1rem;opacity:.75;font-weight:400;margin-left:3px;}
+.th-sub{font-size:.82rem;color:var(--text2);margin-top:6px;line-height:1.45;}
+/* the badges stand on the scale itself: a filled dot = reached */
+.th-track{position:relative;height:8px;border-radius:4px;background:var(--border);margin:24px 14px 32px;}
+.th-track>span{display:block;height:100%;border-radius:4px;background:var(--g);}
+.th-m{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--card2);border:2px solid var(--muted);}
+.th-m.on{background:var(--c);border-color:var(--card2);box-shadow:0 0 0 2px var(--c);}
+.th-m em,.th-z{position:absolute;top:17px;font-style:normal;font-size:.72rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--text2);white-space:nowrap;}
+.th-m em{left:50%;transform:translateX(-50%);}
+.th-m.on em{color:var(--c);font-weight:600;}
+.th-z{left:-14px;top:16px;}.th-z.r{left:auto;right:-14px;}
+.th-streak{font-size:.8rem;color:var(--text2);line-height:1.5;border-top:1px solid var(--border);padding-top:12px;}
+.th-streak b{color:var(--text);}
+.th-cont{display:grid;grid-template-columns:104px 1fr 62px;gap:4px 12px;align-items:center;font-size:.82rem;padding:8px 0;border-bottom:1px solid var(--border);}
+.th-cont:first-child{padding-top:0;}.th-cont:last-child{border-bottom:0;padding-bottom:0;}
+.th-cont .c{color:var(--text);}
+.th-cont .bar{height:7px;border-radius:4px;background:var(--border);overflow:hidden;}
+.th-cont .bar span{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#7fd1a3,#b9a7ff);}
 .th-cont .bar.low span{background:linear-gradient(90deg,#6db6ff,#3d6fe0);}
-.th-cont .m{font-family:'DM Mono',monospace;font-size:0.64rem;color:var(--text);white-space:nowrap;text-align:right;}
-.th-cont .p{grid-column:2/4;font-size:0.66rem;color:var(--text2);margin-top:-2px;}
-.th-note{font-size:0.68rem;color:var(--muted);margin-top:10px;}
-.th-heat .th-v{color:#f08a4b;}.th-cold .th-v{color:#6db6ff;}
-.th-sub{font-size:0.74rem;color:var(--text2);margin-top:4px;}
-.th-bar{height:10px;border-radius:6px;background:var(--card2);border:1px solid var(--border);margin:12px 0 6px;overflow:hidden;position:relative;}
-.th-bar span{display:block;height:100%;border-radius:6px;}
-.th-heat .th-bar span{background:linear-gradient(90deg,#e8b86d,#f08a4b,#e0453a);}
-.th-cold .th-bar span{background:linear-gradient(90deg,#9fe3dc,#6db6ff,#3d6fe0);}
-.th-left{font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--muted);}
-.th-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
-.th-b{font-family:'DM Mono',monospace;font-size:0.64rem;padding:4px 9px;border-radius:999px;border:1px dashed var(--border);color:var(--muted);}
-.th-b.on{border-style:solid;color:var(--text);}
-.th-heat .th-b.on{background:rgba(240,138,75,.12);border-color:rgba(240,138,75,.45);}
-.th-cold .th-b.on{background:rgba(109,182,255,.12);border-color:rgba(109,182,255,.45);}
-.th-streak{font-size:0.72rem;color:var(--text2);margin-top:10px;}
-@media(max-width:700px){.th-grid{grid-template-columns:1fr;}.th-v{font-size:1.6rem;}}
+.th-cont .m{color:var(--text);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;}
+.th-cont .p{grid-column:2/4;font-size:.76rem;color:var(--text2);}
+body.light .th-track,body.light .th-cont .bar{background:#cdc7bc;}
+.th-note{font-size:.78rem;color:var(--text2);line-height:1.5;border-top:1px solid var(--border);padding-top:12px;}
+@media(max-width:700px){.th-grid{grid-template-columns:1fr;}.th-p{padding:16px;}.th-v{font-size:2.3rem;}.th-m em,.th-z{font-size:.62rem;}}
 
 .section-insight{display:block;font-family:'DM Sans',sans-serif;font-size:0.82rem;color:var(--muted);font-style:italic;margin-top:-10px;margin-bottom:14px;line-height:1.5;}
 
@@ -220,34 +220,52 @@ a.ci-count:hover{color:var(--gold);text-decoration:none;}
 
 /* ── RECAP: the year in one card, 20 Dec – 15 Jan (or ?recap=1) ── */
 #s-recap{background:linear-gradient(135deg,rgba(246,211,139,.10),rgba(255,111,174,.06) 60%,transparent),var(--card);}
-.rc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:18px 22px;margin:4px 0 18px;}
-.rc-kpis b{display:block;font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);line-height:1;}
-.rc-kpis span{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
-.rc-kpis small{display:block;font-family:'DM Mono',monospace;font-size:.62rem;margin-top:4px;}
-.rc-kpis .up{color:#5fd39a;}.rc-kpis .dn{color:#ff7a7a;}
-.rc-lines{font-size:.84rem;color:var(--text2);line-height:1.8;}
-.rc-lines em{font-style:normal;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:8px;}
-.rc-lines b{color:var(--text);font-weight:500;}
-.rc-links{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;}
-.rc-links a{color:var(--gold);text-decoration:none;}.rc-links a:hover{color:var(--text);}
-@media(max-width:600px){.rc-kpis{grid-template-columns:repeat(2,1fr);}.rc-kpis b{font-size:1.6rem;}}
+/* shared by the recap, pulse and hunter cards: number tiles, bars, chips */
+:root{--up:#5fd39a;--dn:#ff7a7a;--heat:#f08a4b;--cold:#6db6ff;--peak:#b9a7ff;}
+body.light{--up:#17693f;--dn:#a82a28;--heat:#a8460f;--cold:#1d5aa6;--peak:#5a45ad;}
+.hm-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.hm-t{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;min-width:0;}
+.hm-t b{display:block;font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--gold);line-height:1.1;}
+.hm-t span{display:block;font-size:.8rem;color:var(--text);margin-top:4px;}
+.hm-t small{display:block;font-size:.74rem;color:var(--text2);margin-top:1px;}
+.hm-t .up{color:var(--up);}.hm-t .dn{color:var(--dn);}
+.hm-t.big{grid-column:span 2;padding:18px 20px;}
+.hm-t.big b{font-size:3rem;line-height:1;}
+.hm-t.big span{font-size:.9rem;}
+.hm-t.zero b{color:var(--muted);}
+.hm-h{font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:8px;}
+.hm-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:22px;}
+.hm-bar{display:grid;grid-template-columns:128px minmax(0,1fr) 48px;gap:12px;align-items:center;padding:5px 0;font-size:.82rem;color:var(--text);}
+.hm-bar .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hm-bar .t{height:8px;border-radius:4px;background:var(--card2);overflow:hidden;}
+.hm-bar .t i{display:block;height:100%;border-radius:4px;background:var(--sun);}
+.hm-bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--text2);}
+.hm-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.hm-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:.78rem;line-height:1.35;color:var(--text);text-decoration:none;}
+body.light .hm-chip{color:var(--text);}
+.hm-chip small{font-size:.92em;color:var(--text2);}
+a.hm-chip:hover{border-color:var(--coral);}
+.hm-kept{font-size:.86rem;color:var(--text2);}.hm-kept b{color:var(--text);font-weight:600;}
+.rc-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+.rc-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--border);border-radius:999px;font-size:.82rem;color:var(--gold);text-decoration:none;}
+.rc-links a:hover{border-color:var(--coral);}
+@media(max-width:700px){.hm-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.hm-t.big{grid-column:auto;padding:14px 16px;}.hm-t.big b{font-size:2.1rem;}.hm-t b{font-size:1.55rem;}.hm-cols{grid-template-columns:1fr;}.hm-bar{grid-template-columns:112px minmax(0,1fr) 44px;gap:10px;}}
 
 /* ── PULSE: this month vs a year ago + first times of the last 30 days ── */
 .pulse-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
 @media(max-width:900px){.pulse-grid{grid-template-columns:1fr;gap:22px;}}
-.pm-row{display:grid;grid-template-columns:1fr 64px 64px 112px;white-space:nowrap;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--border);font-size:.8rem;}
-.pm-row.h{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
-.pm-row b,.pm-row span{text-align:right;font-family:'DM Mono',monospace;}
-.pm-row b{color:var(--gold);font-weight:500;}
-.pm-row .up{color:#5fd39a;}.pm-row .dn{color:#ff7a7a;}
-.pf-kpis{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:14px 26px;margin-bottom:12px;}
-@media(max-width:600px){.pm-row{grid-template-columns:minmax(0,1fr) 40px 40px 96px;gap:6px;font-size:.74rem;}.pf-kpis{grid-template-columns:repeat(2,1fr);}.pf-kpi b{font-size:1.45rem;}}
-.pf-kpi b{display:block;font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--gold);line-height:1;}
-.pf-kpi span{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
-.pf-line{font-size:.78rem;color:var(--text2);margin:6px 0;line-height:1.7;}
-.pf-line em{font-style:normal;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:6px;}
-.pf-line a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--border);}
-.pf-line a:hover{color:var(--gold);}
+.pm-key{display:flex;gap:16px;font-size:.78rem;color:var(--text2);margin-bottom:6px;}
+.pm-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--sun);}
+.pm-key i.p{background:var(--muted);opacity:.55;}
+.pm-row{display:grid;grid-template-columns:88px minmax(0,1fr) 116px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:.84rem;}
+.pm-row:last-child{border-bottom:0;}
+.pm-b{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:.78rem;line-height:1.35;color:var(--text2);}
+.pm-b i{display:block;height:7px;border-radius:4px;background:var(--muted);opacity:.55;min-width:3px;}
+.pm-b.now{color:var(--text);font-weight:600;font-size:.86rem;}.pm-b.now i{background:var(--sun);opacity:1;}
+.pm-d{justify-self:end;white-space:nowrap;font-size:.76rem;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:999px;border:1px solid var(--border);color:var(--text2);}
+.pm-d.up{color:var(--up);border-color:var(--up);}.pm-d.dn{color:var(--dn);border-color:var(--dn);}
+.pf-sec{margin-top:16px;}
+@media(max-width:600px){.pm-row{grid-template-columns:78px minmax(0,1fr) 104px;gap:8px;font-size:.8rem;}}
 
 /* ── TRAVEL TIMELINE (Gantt) ── */
 .tl-wrap{position:relative;}
@@ -620,7 +638,7 @@ body.light .otd-chip.active,body.light .tab.active,body.light .sort-btn.active{c
   .recent-title{letter-spacing:.14em;}
 }
 </style>
-<style data-closed>.closed-tag,.score-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:.5rem;font-weight:400;letter-spacing:.04em;line-height:1.4;color:#ef4444;-webkit-text-fill-color:#ef4444;border:1px solid rgba(239,68,68,.45);border-radius:3px;padding:1px 4px;margin-left:5px;vertical-align:middle;white-space:nowrap;text-transform:none;flex:none;}:has(>.nt){display:flex!important;align-items:center;min-width:0;}.nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.score-tag{color:var(--gold,#e8b86d);-webkit-text-fill-color:currentcolor;border:0;padding:0;font-size:.6rem;}.sc{font-family:'DM Mono',monospace;font-size:.66rem;font-weight:400;color:var(--gold,#e8b86d);min-width:42px;text-align:right;white-space:nowrap;flex:none;}</style><script src="/closed-c3243449.js"></script><script>window.closedTag=function(id){return id&&(id===true||(window.CLOSED&&CLOSED.has(id)))?"<span class=\"closed-tag\" title=\"This place is closed\">CLOSED<\/span>":''};</script><script>window.SCORES={"4bdab29d63c5c9b60da52468":9.4,"51a1f474498e034cd40a16a2":7.4,"4dd944a6d4c05d5097161019":8.2,"512203a5e4b093808d20de87":5.8,"4bc4987aabf49521483dc593":6.1,"515ab535e4b08549acec789d":7.7,"4db07be48154905aadad6c40":8.4,"4dac33510cb6a89c6291bf79":7.0,"4e0eea0522711665f61969c8":8.6,"5d3463e3a13dd50008844a7e":8.3,"4cd9812c7bb06dcbef94a8b2":4.7,"4d2530785886a093eb48f152":7.8,"4d42c5e8715fa1438d2664c0":8.8,"4c6d4302f2846dcba80a65e9":7.7,"503fcb18e4b0047a40a633bf":9.3,"4c0013c937850f476cb0973f":7.9,"4e4e2b811fc7e04d29e1e811":7.5,"4dd5127b183859a589b0e1e4":8.4,"4fe17dfbe4b0bd44616280d7":7.7,"5adc9cb4a2c00b02756cf5f0":9.1,"4f379593e4b0d3ab51a0de63":8.6,"4ff53c47e4b03705cd68f93b":7.4,"58ba97964bc2f1632a353e04":8.4,"57c686ed498e5b4da6231900":8.1,"4e6fa859e4cdd991624c7a02":6.6,"4cb7137156fca1cdd7d45a18":7.5,"4f9b2c9ae4b01da4ff3a813d":7.7,"4fd5d4e1e4b00a1643e1cfeb":5.6,"4b6d43b6f964a520386e2ce3":8.9,"4e8718545c5c1de4744c21d3":6.1,"4bc4b86bb492d13aca75aa60":7.8,"4c555759479fc92825c6a794":6.2,"4e35b8288130aee66d195215":6.1,"509ce2a2e4b0d1661b14648e":8.4,"510e12d9e4b04d3f97533c27":9.3,"5b4c31fec53093002c9d162c":6.3,"4f8da4e0e4b037ca84b98c4d":6.2,"4d84461761676dcb103c6fe4":7.4,"4de44ef645dd180ae57351c8":7.5,"4d498099a0ef54814831f3f6":4.9,"4c01d681f99620a1b5442504":6.4,"5d5c4e2c87ad3f000837b4c6":5.8,"4e415914483b72d779dfb5f8":7.4,"51de9e60498ee5a841601f57":7.2,"4e14748b62e14518a9257ae1":8.6,"4c960c6403413704f7e780ef":8.9,"50f84fa1e4b093fc382edf9e":8.8,"4f3aa521e4b093e26e21c153":7.2,"4db4027243a1369cb5b0cad0":7.6,"4f7de4aae4b09d309a5323e6":8.6,"585ecd498cb34e7623666c76":7.9,"4dc7effbc65b89d3caa9f68d":8.5,"4f4a5ddbe4b0eddb530a9e4b":5.9,"4bb9bb8c935e95217c4d2790":7.0,"5d796809cd95ad00080cd268":8.8,"4e6500ae8877954de947148a":8.7,"592c76315ba0462fdba500d4":8.8,"536fad2d498e6848bdf8969d":6.6,"4dc519fee4cd169dc643617b":8.7,"4e5b4f83b61c4aaa3e14e9b3":7.2,"5d4ecaa923367000085215ff":7.6,"4cd28846f4bfb1f74445362f":8.0,"4fb239fde4b0e2be9a3d110d":6.0,"4bc8c7a4ab62d13ae60318d4":9.4,"4ff580c4e4b0b8fda9519f0b":6.9,"4bb84130314e95219955489d":5.0,"4c3430e166e40f47822fc98b":8.2,"4fb909fae4b04b94bedc7c2c":7.9,"4ede6d0d8b81731611092e72":9.3,"4fd346e8e4b065401a75eab9":7.0,"4bc8bb446501c9b68cc84029":7.7,"5bd6472831fd14002cdb2d97":7.7,"4d57c083d1a08cfa740e07ba":6.1,"5bfa58d74928220034ebd9ae":6.1,"4c1cfbea63750f473d6bb767":9.3,"4f8ad632e4b013a981c1c4fb":8.6,"4c4d6c8cfb742d7f0e62b42c":7.5,"4b83be45f964a520e00e31e3":9.0,"53516368498e69bb56440d68":6.8,"4e102b21aeb74afe60b2025e":9.0,"54902dbb498e3cbb4034b653":8.0,"5daaf67ff74cbf0008dbe6ac":8.9,"4dbe85166e810768bf8eb03f":9.0,"503a0e82e4b0f3363d0b1842":7.5,"5193617a498e02799b9ba99d":8.2,"4dbbd62343a1d8504b7aa97a":7.5,"639489ebb7a7e23ceeac3bb9":8.2,"4e7f1e655503566611561cb4":7.9,"5735f3b3498e8a4319580fd7":7.1,"4b9c555df964a520586036e3":9.0,"4c0b6fd435ac9c74d6c985f7":8.0,"4db43bb781543d71da40fab9":8.8,"4ddac10f2271ac9047645224":5.1,"4bbee92398f4952190e3d163":5.5,"4f6b5976e4b08d2f3ebc877b":8.1,"4d175bcfbb488cfa353eacd4":7.1,"4f92a247e4b04b1ee189e6f2":7.5,"4f5f41d7e4b0b2ac4398b3d4":6.3,"4e46a75818a8f9804ccb2cad":6.6,"4e5dd020ae60a1cb36d5cf47":5.9,"4f7c6340e4b00b8c4bfb4fda":5.1,"4f5bc938e4b01014ba28c074":8.4,"51d1309a498e45cf4209dd8d":8.3,"4c5e96debfa595219ed88cff":7.2,"5ab135cd9411f256dc329390":6.2,"4c34aea34308b713697ec430":7.8,"5224b36111d2d0de38f2951d":6.0,"4e0b35a4b3ad75925d66d3f0":6.5,"4d01bf2d68e38eecdbaadec4":8.1,"4e0184f21495692a4bb944ea":6.1,"55db4db9498ee9a17cd1f246":7.7,"4f72ac65e4b060af1a5d2629":5.4,"50e821aae4b0c990e6c61637":8.9,"4f46946ce4b05a78b061e0c4":8.8,"4e39868eb61c438b5487db5d":8.1,"51a3887e498ed4465c571f22":8.2,"4e4fdaca2271a1bdc3e3e105":7.2,"5100c154e4b0fb399fe634a7":8.0,"4c2a25f6b1ddc9b6509852fb":8.9,"4fbb9ebbe4b0e77753005423":8.8,"4e5799e3d4c0fccb89ab4867":8.2,"4bd2e565462cb7133319dd07":9.3,"4bd15f5b046076b0cfbe7171":8.1,"5763f2e9498ee4a13465bf17":8.1,"4d57a95d380ab1f7c6ecfef4":7.9,"4e467b46aeb70e74f4942262":8.0,"4e86d069b634c41f44a93eb4":7.6,"4bb4bfa1613fb713771d94e6":5.0,"51b19e73498e38fa1bb4c083":7.3,"50d44f25e4b0dad1b13ba31a":7.0,"56c47ac4cd102fbed8c5b969":6.6,"4dd7c4907d8b322663f73448":8.5,"4f881e15e4b057e27f3e66a3":6.9,"4c0c6b85d64c0f471a47255d":8.9,"51ba184c498e729476802565":7.5,"4ca9a5d7a643b713956fe9a6":7.4,"4fad46c7e4b0b0320d0daa35":8.0,"5633489e498e2c87598308d6":5.8,"4f9655eabb3d831b8b278a22":8.9,"51652204e4b07a7ad39f8bb5":8.7,"4ecbbf336c2502f6a682b710":4.3,"5152a8d5e4b0b679287ee726":6.5,"4c18077efe5a76b072770115":6.1,"5ac110baff0306051d5e2e63":8.0,"4daae2014b22f071eac15a12":9.0,"584c296a0037eb460edbf675":6.0,"4babb618f964a520b8c23ae3":7.1,"52150e4511d2c2cb959b5a1d":6.6,"4c2b4daf9a559c74332f0de2":7.6,"4f8c2659e4b01f95a5602621":5.4,"4c94ae1a94a0236a83868e12":8.3,"50e1dd73e4b0a2f21936685f":5.0,"4e2c1e1f52b1b8f198680ece":8.9,"4e6e221ed22d7dd4d9f20acd":8.7,"55877b0d498e35640fee01f3":5.4,"4f7e7fc4e4b00502a8a51d87":4.9,"509a502ae4b0dbacec0462f9":6.4,"4fe85bcfe4b0dceaf99bf3f6":8.2,"4dc4f9591f6ef43b8a09de83":6.2,"5bc1e48c65211f002cd0b6b9":9.0,"57407fe3498e4d16ac916c86":6.0,"60c37f9c1704c20c3e5ace7e":6.6,"4ff9cbfae4b038644c7068b0":5.8,"4e91960d8231d8feae6d37c6":8.3,"4c695bcf8d22c92833f7b645":7.2,"4e31aba5e4cde9495fd4bf02":8.0,"4ddeb0d752b155583e081c87":7.1,"4bd4720acfa7b7130b0b24da":9.0,"4c62aac079d1e21e1e96d615":8.3,"4f460988e4b054466d8ecab9":9.1,"4bec34ab62c0c928730ee3d4":8.5,"507993f3e4b07720568f1d8a":7.9,"505f4902e4b09c8e43e547f6":8.4,"4c3c25d086ce328f995cab2d":5.3,"5dd4e8f7a1135a0008ca11fd":5.8,"5389c9cc498eff3283443967":8.7,"4c09fd76009a0f476ac2e8bf":9.2,"4cd31928d160b1f7561022ab":8.9,"4f87fbe9e4b0abaa0143227f":7.8,"5a84497ac530934fb8154c3d":5.9,"4d4eb93020d3236aea689e28":8.5,"4cbbfd719552b60cdf0ce38b":7.6,"58ed9d7483622d6bf06ea65a":8.4,"4e5778c1b9935d203cf87d2f":8.0,"4e20d09a88774a43b763a0f3":8.7,"4b753a2af964a520d4012ee3":9.5,"4cb2ce9a1168a093189f3d23":8.7,"51a9e35f498e83fcde02bb1c":7.6,"50e90296e4b0a168b1a75ed4":8.6,"4bbe61c198f495212928d163":6.9,"53653dee498ec5bdccef681a":8.4,"4fc705cbe4b0420e6f9f4641":5.2,"4fa2b92ce4b060d2c5a0de75":5.6,"4c95eaf6f7cfa1cd32b6c115":8.5,"4beedb7f2c082d7f03fe3042":7.8,"4e0e3cf48877936cb403b585":8.5,"4f940dc3e4b03c1053d81919":8.6,"4d25f8ac3c84b1f7acba0747":6.2,"4fba64ebe4b0a2484fa7f567":8.3,"4dd2523445dd9197faf22f2a":5.6,"5041fcc5e4b04fbe52e8c9ba":8.8,"4e2463e7b0fbdf9ba7c6d470":9.0,"51346440e4b0d576d2099e99":7.0,"4dd66754c65bee535a9789bb":8.4,"6358f386d62ddc458b34e957":6.2,"4c5d75459b28d13a48855970":8.5,"515a8b95e4b05dea13aaef17":8.3,"4e5404a68877863330aa6401":5.3,"4cdc064e5aeda1cddb3ac011":5.3,"4ca37f38d5a2a14375f04990":9.0,"4f65fcbae4b09ff9bde74416":8.1,"58604d9a6cea3f1bbabc58a3":8.7,"4e60f60f483bd9a973aaa7d4":8.8,"4c9cb0237c096dcba5abc3d1":8.0,"59b40f75f00a705ba487b2ce":9.0,"602ec1886e210231d08d8af5":8.2,"4dd4d6a2d4c0e6b33e45037c":5.7,"4e59d1add4c0ba8c11a4217d":5.8,"4dc4156a45dd2645524d3af0":6.2,"4f717b3ce4b0bd86bebfa6ef":5.7,"4e38d62c45dd9ef03f10f066":8.7,"4e7cd4e645dd8fb5f2d95a90":7.5,"4bb9bdaf1261d13a77cce998":5.7,"4d565987611aa35d21f73f39":8.3,"4c1a26484ff90f470ff31049":9.3,"5700fbe0498ec48730b87f88":8.3,"4b732d5bf964a52011a02de3":9.5,"4dad9dd74b2271d46ba9ade5":7.8,"5030b43ae4b0504d9efd055d":5.2,"527b95f411d2ff4cc5467fbf":6.9,"4c3c0860980320a1182e8ae4":8.8,"4be6d5f6d4f7c9b6af172720":9.4,"4f959705e4b02d4704b71152":6.2,"4f9fd914e4b0a37923e26d1d":7.2,"4d2afa8d068e8cfa7d83de4c":9.1,"4d221db80901721e5369a0a5":7.3,"5c6d31186fd626002c4c0573":6.7,"518111df498e583d5484144f":4.8,"5f19cd20a6c5556fd347781f":7.7,"5ce81e2c27cbd100256d7337":7.9,"564ed3dd498eec930eafdd00":8.7,"60ab523b3d25170ba4d4460b":6.2,"51b9f05d498efc48feab9954":7.3,"4bc475e64cdfc9b6649f9821":7.6,"4d5bf8aa9c31b60c39b8afee":8.3,"557a8d90498ef3eed5d6838a":8.4,"4e67db23a809802675820229":5.4,"51a589bf498eb8bf3a5981d4":7.3,"4f94781de4b03c10542fcba6":8.3,"4bae009af964a520c7793be3":9.1,"4c015e87b45676b0310fe180":9.5,"4cb5af7d589f236afed3313d":9.1,"5fbe0a7fc9e7971bd243efdf":7.8,"4cde8bd77e2e236a08d77f1b":8.2,"4cfa76dd7f2db1f7bf9e27d4":6.0,"4d05d146c2e53704b756c067":5.8,"4fc474e7e4b031080b7488ca":7.6,"6001c8e31ab88f70202c1157":9.1,"59a427b201559a1d999e09a0":6.0,"4eb817accc2143e829190f42":9.0,"51653749e4b090d052be0d67":7.1,"581b88f85cc1d740fe237676":7.9,"558943b9498e4cc3606b782d":7.3,"50fec392e4b02cc672b5a36c":8.1,"4e70ec2c89987b9ce52b3f76":8.5,"4db1919b43a1bea42bce4d94":7.4,"5925c20be97dfb49b51d892b":8.3,"4f21acfce4b0b5801bd80974":8.1,"4ba1fb68f964a520c4d437e3":9.2,"533b33be498ea4b9b871288e":7.6,"4f2d1dbae4b00ef1a4bb738b":8.6};window.scoreTag=function(s,big){s=typeof s==='string'?SCORES[s]:s;return s?'<span class="score-tag" title="Foursquare rating, out of 10">'+(big?'Foursquare ':'')+'★ '+s.toFixed(1)+'<\/span>':''};window.scoreCell=function(s){s=typeof s==='string'?SCORES[s]:s;return s?'<span class="sc" title="Foursquare rating, out of 10">★ '+s.toFixed(1)+'<\/span>':'<span class="sc"><\/span>'};</script><script data-thumbs>window.pixT=function(u){return u?String(u).replace(/\/pix\/(?!t\/)/,'/pix/t/'):u};addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf('/pix/t/')>0)i.src=i.src.replace('/pix/t/','/pix/')},true);addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[style*="/pix/t/"]').forEach(function(el){var m=/url\(['"]?([^'")]*\/pix\/t\/[^'")]*)/.exec(el.style.backgroundImage||'');if(!m)return;var p=new Image();p.onerror=function(){el.style.backgroundImage="url('"+m[1].replace('/pix/t/','/pix/')+"')"};p.src=m[1]})})</script><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d13"><script>if('serviceWorker'in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script>addEventListener('keydown',function(e){var k=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey,c=(e.ctrlKey||e.metaKey)&&e.key==='k';if(!k&&!c)return;var t=e.target,n=t&&t.tagName;if(k&&(n==='INPUT'||n==='TEXTAREA'||n==='SELECT'||(t&&t.isContentEditable)))return;if(window.openSearch){if(k){e.preventDefault();window.openSearch()}return}var q=document.getElementById('qInput');e.preventDefault();if(q){q.focus();q.select()}else location.href='/search.html'})</script><meta property="og:image" content="https://swarm-journal.pages.dev/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"></head>
+<style data-closed>.closed-tag,.score-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:.5rem;font-weight:400;letter-spacing:.04em;line-height:1.4;color:#ef4444;-webkit-text-fill-color:#ef4444;border:1px solid rgba(239,68,68,.45);border-radius:3px;padding:1px 4px;margin-left:5px;vertical-align:middle;white-space:nowrap;text-transform:none;flex:none;}:has(>.nt){display:flex!important;align-items:center;min-width:0;}.nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.score-tag{color:var(--gold,#e8b86d);-webkit-text-fill-color:currentcolor;border:0;padding:0;font-size:.6rem;}.sc{font-family:'DM Mono',monospace;font-size:.66rem;font-weight:400;color:var(--gold,#e8b86d);min-width:42px;text-align:right;white-space:nowrap;flex:none;}</style><script src="/closed-c3243449.js"></script><script>window.closedTag=function(id){return id&&(id===true||(window.CLOSED&&CLOSED.has(id)))?"<span class=\"closed-tag\" title=\"This place is closed\">CLOSED<\/span>":''};</script><script>window.SCORES={"4e60f60f483bd9a973aaa7d4":8.8,"4c9cb0237c096dcba5abc3d1":8.0,"510e12d9e4b04d3f97533c27":9.3,"4bec34ab62c0c928730ee3d4":8.5,"4bb9bdaf1261d13a77cce998":5.7,"4bb4bfa1613fb713771d94e6":5.0,"5b4c31fec53093002c9d162c":6.3,"4e35b8288130aee66d195215":6.1,"509ce2a2e4b0d1661b14648e":8.4,"4c5e96debfa595219ed88cff":7.2,"4e5dd020ae60a1cb36d5cf47":5.9,"4bb9bb8c935e95217c4d2790":7.0,"5700fbe0498ec48730b87f88":8.3,"558943b9498e4cc3606b782d":7.3,"4e5b4f83b61c4aaa3e14e9b3":7.2,"6001c8e31ab88f70202c1157":9.1,"5daaf67ff74cbf0008dbe6ac":8.9,"60c37f9c1704c20c3e5ace7e":6.6,"4ff53c47e4b03705cd68f93b":7.4,"4c555759479fc92825c6a794":6.2,"4db07be48154905aadad6c40":8.4,"4e2463e7b0fbdf9ba7c6d470":9.0,"5d3463e3a13dd50008844a7e":8.3,"4f5bc938e4b01014ba28c074":8.4,"50fec392e4b02cc672b5a36c":8.1,"4d42c5e8715fa1438d2664c0":8.8,"533b33be498ea4b9b871288e":7.6,"5a84497ac530934fb8154c3d":5.9,"4f6b5976e4b08d2f3ebc877b":8.1,"515ab535e4b08549acec789d":7.7,"4f7de4aae4b09d309a5323e6":8.6,"50e821aae4b0c990e6c61637":8.9,"4e6fa859e4cdd991624c7a02":6.6,"5fbe0a7fc9e7971bd243efdf":7.8,"5041fcc5e4b04fbe52e8c9ba":8.8,"4c09fd76009a0f476ac2e8bf":9.2,"564ed3dd498eec930eafdd00":8.7,"4c1cfbea63750f473d6bb767":9.3,"4ddac10f2271ac9047645224":5.1,"4c6d4302f2846dcba80a65e9":7.7,"4ede6d0d8b81731611092e72":9.3,"4d05d146c2e53704b756c067":5.8,"4e7f1e655503566611561cb4":7.9,"4e0eea0522711665f61969c8":8.6,"4e4fdaca2271a1bdc3e3e105":7.2,"4dc7effbc65b89d3caa9f68d":8.5,"5d796809cd95ad00080cd268":8.8,"509a502ae4b0dbacec0462f9":6.4,"4dc519fee4cd169dc643617b":8.7,"51652204e4b07a7ad39f8bb5":8.7,"4cd9812c7bb06dcbef94a8b2":4.7,"4cde8bd77e2e236a08d77f1b":8.2,"4f46946ce4b05a78b061e0c4":8.8,"4c3430e166e40f47822fc98b":8.2,"4e31aba5e4cde9495fd4bf02":8.0,"4de44ef645dd180ae57351c8":7.5,"5dd4e8f7a1135a0008ca11fd":5.8,"4e0b35a4b3ad75925d66d3f0":6.5,"50f84fa1e4b093fc382edf9e":8.8,"4f460988e4b054466d8ecab9":9.1,"4bc4987aabf49521483dc593":6.1,"5193617a498e02799b9ba99d":8.2,"51a3887e498ed4465c571f22":8.2,"4dd66754c65bee535a9789bb":8.4,"4c95eaf6f7cfa1cd32b6c115":8.5,"4fc705cbe4b0420e6f9f4641":5.2,"5bc1e48c65211f002cd0b6b9":9.0,"4d01bf2d68e38eecdbaadec4":8.1,"4f9655eabb3d831b8b278a22":8.9,"59b40f75f00a705ba487b2ce":9.0,"50e1dd73e4b0a2f21936685f":5.0,"4b9c555df964a520586036e3":9.0,"584c296a0037eb460edbf675":6.0,"51653749e4b090d052be0d67":7.1,"4e415914483b72d779dfb5f8":7.4,"4ddeb0d752b155583e081c87":7.1,"4e67db23a809802675820229":5.4,"602ec1886e210231d08d8af5":8.2,"505f4902e4b09c8e43e547f6":8.4,"4f87fbe9e4b0abaa0143227f":7.8,"4fb909fae4b04b94bedc7c2c":7.9,"4e7cd4e645dd8fb5f2d95a90":7.5,"55877b0d498e35640fee01f3":5.4,"5224b36111d2d0de38f2951d":6.0,"4e38d62c45dd9ef03f10f066":8.7,"4f940dc3e4b03c1053d81919":8.6,"4f8ad632e4b013a981c1c4fb":8.6,"57407fe3498e4d16ac916c86":6.0,"4daae2014b22f071eac15a12":9.0,"4cb7137156fca1cdd7d45a18":7.5,"4d57a95d380ab1f7c6ecfef4":7.9,"4e46a75818a8f9804ccb2cad":6.6,"4dad9dd74b2271d46ba9ade5":7.8,"4f7e7fc4e4b00502a8a51d87":4.9,"57c686ed498e5b4da6231900":8.1,"4d4eb93020d3236aea689e28":8.5,"4e5404a68877863330aa6401":5.3,"53653dee498ec5bdccef681a":8.4,"4dbe85166e810768bf8eb03f":9.0,"4bd15f5b046076b0cfbe7171":8.1,"58ba97964bc2f1632a353e04":8.4,"4d221db80901721e5369a0a5":7.3,"4fd346e8e4b065401a75eab9":7.0,"503a0e82e4b0f3363d0b1842":7.5,"4f9b2c9ae4b01da4ff3a813d":7.7,"4ff580c4e4b0b8fda9519f0b":6.9,"5bfa58d74928220034ebd9ae":6.1,"51a589bf498eb8bf3a5981d4":7.3,"50e90296e4b0a168b1a75ed4":8.6,"4c4d6c8cfb742d7f0e62b42c":7.5,"4dd2523445dd9197faf22f2a":5.6,"4f92a247e4b04b1ee189e6f2":7.5,"4f8c2659e4b01f95a5602621":5.4,"4fbb9ebbe4b0e77753005423":8.8,"4c2a25f6b1ddc9b6509852fb":8.9,"4e5778c1b9935d203cf87d2f":8.0,"4e2c1e1f52b1b8f198680ece":8.9,"4ba1fb68f964a520c4d437e3":9.2,"4f8da4e0e4b037ca84b98c4d":6.2,"4beedb7f2c082d7f03fe3042":7.8,"4bd4720acfa7b7130b0b24da":9.0,"5bd6472831fd14002cdb2d97":7.7,"6358f386d62ddc458b34e957":6.2,"4dd7c4907d8b322663f73448":8.5,"4d565987611aa35d21f73f39":8.3,"592c76315ba0462fdba500d4":8.8,"5c6d31186fd626002c4c0573":6.7,"518111df498e583d5484144f":4.8,"4f379593e4b0d3ab51a0de63":8.6,"585ecd498cb34e7623666c76":7.9,"5152a8d5e4b0b679287ee726":6.5,"5ab135cd9411f256dc329390":6.2,"4c3c25d086ce328f995cab2d":5.3,"5d4ecaa923367000085215ff":7.6,"4b83be45f964a520e00e31e3":9.0,"51d1309a498e45cf4209dd8d":8.3,"5f19cd20a6c5556fd347781f":7.7,"4e0e3cf48877936cb403b585":8.5,"4f72ac65e4b060af1a5d2629":5.4,"4bc475e64cdfc9b6649f9821":7.6,"4f4a5ddbe4b0eddb530a9e4b":5.9,"4b753a2af964a520d4012ee3":9.5,"5735f3b3498e8a4319580fd7":7.1,"4d5bf8aa9c31b60c39b8afee":8.3,"5100c154e4b0fb399fe634a7":8.0,"4bbe61c198f495212928d163":6.9,"51a1f474498e034cd40a16a2":7.4,"5ce81e2c27cbd100256d7337":7.9,"60ab523b3d25170ba4d4460b":6.2,"4d25f8ac3c84b1f7acba0747":6.2,"4eb817accc2143e829190f42":9.0,"4d2530785886a093eb48f152":7.8,"536fad2d498e6848bdf8969d":6.6,"4f959705e4b02d4704b71152":6.2,"4e39868eb61c438b5487db5d":8.1,"4c2b4daf9a559c74332f0de2":7.6,"59a427b201559a1d999e09a0":6.0,"4ca37f38d5a2a14375f04990":9.0,"51a9e35f498e83fcde02bb1c":7.6,"4bc8c7a4ab62d13ae60318d4":9.4,"55db4db9498ee9a17cd1f246":7.7,"527b95f411d2ff4cc5467fbf":6.9,"4bae009af964a520c7793be3":9.1,"5925c20be97dfb49b51d892b":8.3,"4dac33510cb6a89c6291bf79":7.0,"4fd5d4e1e4b00a1643e1cfeb":5.6,"4dbbd62343a1d8504b7aa97a":7.5,"5763f2e9498ee4a13465bf17":8.1,"4c01d681f99620a1b5442504":6.4,"4e4e2b811fc7e04d29e1e811":7.5,"4e5799e3d4c0fccb89ab4867":8.2,"4c94ae1a94a0236a83868e12":8.3,"50d44f25e4b0dad1b13ba31a":7.0,"51b9f05d498efc48feab9954":7.3,"4dd944a6d4c05d5097161019":8.2,"4dc4156a45dd2645524d3af0":6.2,"4c34aea34308b713697ec430":7.8,"4d57c083d1a08cfa740e07ba":6.1,"5389c9cc498eff3283443967":8.7,"4cd31928d160b1f7561022ab":8.9,"4f2d1dbae4b00ef1a4bb738b":8.6,"4e6500ae8877954de947148a":8.7,"4cdc064e5aeda1cddb3ac011":5.3,"5d5c4e2c87ad3f000837b4c6":5.8,"4fe85bcfe4b0dceaf99bf3f6":8.2,"51b19e73498e38fa1bb4c083":7.3,"4db1919b43a1bea42bce4d94":7.4,"4dd4d6a2d4c0e6b33e45037c":5.7,"5030b43ae4b0504d9efd055d":5.2,"51de9e60498ee5a841601f57":7.2,"4c0b6fd435ac9c74d6c985f7":8.0,"4e59d1add4c0ba8c11a4217d":5.8,"58604d9a6cea3f1bbabc58a3":8.7,"4e14748b62e14518a9257ae1":8.6,"4bdab29d63c5c9b60da52468":9.4,"4fb239fde4b0e2be9a3d110d":6.0,"4db4027243a1369cb5b0cad0":7.6,"507993f3e4b07720568f1d8a":7.9,"4f65fcbae4b09ff9bde74416":8.1,"4e102b21aeb74afe60b2025e":9.0,"4c1a26484ff90f470ff31049":9.3,"4d175bcfbb488cfa353eacd4":7.1,"4fad46c7e4b0b0320d0daa35":8.0,"4c960c6403413704f7e780ef":8.9,"4c5d75459b28d13a48855970":8.5,"4f21acfce4b0b5801bd80974":8.1,"4cd28846f4bfb1f74445362f":8.0,"4ecbbf336c2502f6a682b710":4.3,"4babb618f964a520b8c23ae3":7.1,"4f7c6340e4b00b8c4bfb4fda":5.1,"4c0013c937850f476cb0973f":7.9,"4e467b46aeb70e74f4942262":8.0,"4b732d5bf964a52011a02de3":9.5,"4fc474e7e4b031080b7488ca":7.6,"503fcb18e4b0047a40a633bf":9.3,"639489ebb7a7e23ceeac3bb9":8.2,"4fa2b92ce4b060d2c5a0de75":5.6,"4e91960d8231d8feae6d37c6":8.3,"4ca9a5d7a643b713956fe9a6":7.4,"4e8718545c5c1de4744c21d3":6.1,"54902dbb498e3cbb4034b653":8.0,"4bc4b86bb492d13aca75aa60":7.8,"4d498099a0ef54814831f3f6":4.9,"4f94781de4b03c10542fcba6":8.3,"5adc9cb4a2c00b02756cf5f0":9.1,"51346440e4b0d576d2099e99":7.0,"581b88f85cc1d740fe237676":7.9,"4bc8bb446501c9b68cc84029":7.7,"4cbbfd719552b60cdf0ce38b":7.6,"512203a5e4b093808d20de87":5.8,"4e86d069b634c41f44a93eb4":7.6,"56c47ac4cd102fbed8c5b969":6.6,"52150e4511d2c2cb959b5a1d":6.6,"5633489e498e2c87598308d6":5.8,"53516368498e69bb56440d68":6.8,"4c3c0860980320a1182e8ae4":8.8,"4f5f41d7e4b0b2ac4398b3d4":6.3,"4c0c6b85d64c0f471a47255d":8.9,"4db43bb781543d71da40fab9":8.8,"557a8d90498ef3eed5d6838a":8.4,"4e0184f21495692a4bb944ea":6.1,"58ed9d7483622d6bf06ea65a":8.4,"4fba64ebe4b0a2484fa7f567":8.3,"4c62aac079d1e21e1e96d615":8.3,"4c18077efe5a76b072770115":6.1,"5ac110baff0306051d5e2e63":8.0,"4cb5af7d589f236afed3313d":9.1,"4c015e87b45676b0310fe180":9.5,"4d2afa8d068e8cfa7d83de4c":9.1,"4cfa76dd7f2db1f7bf9e27d4":6.0,"4f717b3ce4b0bd86bebfa6ef":5.7,"4f9fd914e4b0a37923e26d1d":7.2,"4cb2ce9a1168a093189f3d23":8.7,"4e70ec2c89987b9ce52b3f76":8.5,"4c695bcf8d22c92833f7b645":7.2,"4dd5127b183859a589b0e1e4":8.4,"4e20d09a88774a43b763a0f3":8.7,"4d84461761676dcb103c6fe4":7.4,"4b6d43b6f964a520386e2ce3":8.9,"51ba184c498e729476802565":7.5,"4be6d5f6d4f7c9b6af172720":9.4,"4f881e15e4b057e27f3e66a3":6.9,"4bbee92398f4952190e3d163":5.5,"4dc4f9591f6ef43b8a09de83":6.2,"4f3aa521e4b093e26e21c153":7.2,"4bb84130314e95219955489d":5.0,"515a8b95e4b05dea13aaef17":8.3,"4fe17dfbe4b0bd44616280d7":7.7,"4bd2e565462cb7133319dd07":9.3,"4ff9cbfae4b038644c7068b0":5.8,"4e6e221ed22d7dd4d9f20acd":8.7};window.scoreTag=function(s,big){s=typeof s==='string'?SCORES[s]:s;return s?'<span class="score-tag" title="Foursquare rating, out of 10">'+(big?'Foursquare ':'')+'★ '+s.toFixed(1)+'<\/span>':''};window.scoreCell=function(s){s=typeof s==='string'?SCORES[s]:s;return s?'<span class="sc" title="Foursquare rating, out of 10">★ '+s.toFixed(1)+'<\/span>':'<span class="sc"><\/span>'};</script><script data-thumbs>window.pixT=function(u){return u?String(u).replace(/\/pix\/(?!t\/)/,'/pix/t/'):u};addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf('/pix/t/')>0)i.src=i.src.replace('/pix/t/','/pix/')},true);addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[style*="/pix/t/"]').forEach(function(el){var m=/url\(['"]?([^'")]*\/pix\/t\/[^'")]*)/.exec(el.style.backgroundImage||'');if(!m)return;var p=new Image();p.onerror=function(){el.style.backgroundImage="url('"+m[1].replace('/pix/t/','/pix/')+"')"};p.src=m[1]})})</script><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d13"><script>if('serviceWorker'in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script>addEventListener('keydown',function(e){var k=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey,c=(e.ctrlKey||e.metaKey)&&e.key==='k';if(!k&&!c)return;var t=e.target,n=t&&t.tagName;if(k&&(n==='INPUT'||n==='TEXTAREA'||n==='SELECT'||(t&&t.isContentEditable)))return;if(window.openSearch){if(k){e.preventDefault();window.openSearch()}return}var q=document.getElementById('qInput');e.preventDefault();if(q){q.focus();q.select()}else location.href='/search.html'})</script><meta property="og:image" content="https://swarm-journal.pages.dev/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"></head>
 <body>
 <header>
   <div class="header-actions">
@@ -636,7 +654,7 @@ body.light .otd-chip.active,body.light .tab.active,body.light .sort-btn.active{c
   <div class="masthead">
     <h1 id="top">Check-in Journal</h1>
     <p class="sub">Foursquare &nbsp;&middot;&nbsp; 2025-02-08 &ndash; 2026-12-29</p>
-    <p class="updated">Updated 2026-12-29 16:48 UTC</p>
+    <p class="updated">Updated 2026-12-29 18:09 UTC</p>
   </div>
   <div class="kpi-wrap">
     <div class="kpis">
@@ -756,8 +774,8 @@ body.light .otd-chip.active,body.light .tab.active,body.light .sort-btn.active{c
 <div class="grid">
   <div class="card full" id="s-recap" hidden>
     <div class="card-title" id="recapTitle"></div>
-    <div class="rc-kpis" id="recapKpis"></div>
-    <div class="rc-lines" id="recapLines"></div>
+    <div class="hm-tiles" id="recapKpis"></div>
+    <div class="hm-cols" id="recapLines"></div>
     <div class="rc-links"><a id="recapYear" href="#">The whole year →</a><a id="recapCompare" href="compare.html">Compare with any other year →</a></div>
   </div>
   <div class="card full" id="s-pulse" style="display:none;">
@@ -2423,20 +2441,22 @@ function buildCityMap(){
     // against the previous year only once this one is over (a December "so far" would always lose)
     const dl=(a,b)=>{if(soFar||!p||b==null||!b)return ''; const v=a-b, pc=Math.round(100*v/b); return v?'<small class="'+(v>0?'up':'dn')+'">'+(v>0?'+':'')+pc+'% vs '+(Y-1)+'</small>':'';};
     document.getElementById('recapTitle').innerHTML=Y+(soFar?' so far':' in review')+' <em>&middot; the year in one card</em>';
-    const k=(n,l,x)=>'<div><b>'+n+'</b><span>'+l+'</span>'+(x||'')+'</div>';
+    const k=(n,l,x,big)=>'<div class="hm-t'+(big?' big':'')+'"><b>'+n+'</b><span>'+l+'</span>'+(x||'')+'</div>';
+    const sm=x=>'<small>'+x+'</small>';
     document.getElementById('recapKpis').innerHTML=
-      k(fmt(f.checkins),'check-ins',dl(f.checkins,p&&p.checkins))+
-      k(fmt(f.new_venues),'new places',dl(f.new_venues,p&&p.new_venues))+
-      k(fmt(f.cities),'cities · '+fmt(f.new_cities)+' new',dl(f.cities,p&&p.cities))+
+      k(fmt(f.checkins),'check-ins',dl(f.checkins,p&&p.checkins),1)+
+      k(fmt(f.new_venues),'new places',dl(f.new_venues,p&&p.new_venues),1)+
+      k(fmt(f.cities),'cities',sm(fmt(f.new_cities)+' new')+dl(f.cities,p&&p.cities))+
       k(fmt(f.countries),'countries',dl(f.countries,p&&p.countries))+
-      k(fmt(f.trips),'trips · '+fmt(f.trip_days)+' days away')+
+      k(fmt(f.trips),'trips',sm(fmt(f.trip_days)+' days away'))+
       (f.farthest_km?k(fmt(f.farthest_km)+' km','farthest from home'):'');
-    const L=[];
-    if((f.new_countries||[]).length) L.push('<em>First time in</em>'+f.new_countries.map(c=>flagHtml(c,'1em')+' <b>'+esc(c)+'</b>').join(', '));
-    if((f.top_cities||[]).length) L.push('<em>Most time in</em>'+f.top_cities.slice(0,5).map(([c,n])=>'<b>'+cityName(c)+'</b> '+fmt(n)).join(' · '));
-    if((f.top_countries||[]).length) L.push('<em>Countries</em>'+f.top_countries.slice(0,6).map(([c,n])=>flagHtml(c,'1em')+' '+fmt(n)).join(' · '));
-    if(f.photos) L.push('<em>Kept</em><b>'+fmt(f.photos)+'</b> photos and <b>'+fmt(f.shouts)+'</b> notes');
-    document.getElementById('recapLines').innerHTML=L.map(x=>'<div>'+x+'</div>').join('');
+    const L=[], sec=(h,x)=>'<div><div class="hm-h">'+h+'</div>'+x+'</div>';
+    const bars=(a,lbl)=>a.map(([c,n])=>'<div class="hm-bar"><span class="n">'+lbl(c)+'</span><span class="t"><i style="width:'+Math.max(1.5,100*n/a[0][1]).toFixed(1)+'%"></i></span><span class="v">'+fmt(n)+'</span></div>').join('');
+    if((f.top_cities||[]).length) L.push(sec('Most time in',bars(f.top_cities.slice(0,5),cityName)));
+    if((f.top_countries||[]).length) L.push(sec('Countries',bars(f.top_countries.slice(0,6),c=>flagHtml(c,'1em')+' '+esc(c))));
+    if((f.new_countries||[]).length) L.push(sec('First time in','<div class="hm-chips">'+f.new_countries.map(c=>'<span class="hm-chip">'+flagHtml(c,'1em')+' '+esc(c)+'</span>').join('')+'</div>'));
+    if(f.photos) L.push(sec('Kept','<div class="hm-kept"><b>'+fmt(f.photos)+'</b> photos and <b>'+fmt(f.shouts)+'</b> notes</div>'));
+    document.getElementById('recapLines').innerHTML=L.join('');
     document.getElementById('recapYear').href='year-'+Y+'.html';
     document.getElementById('s-recap').hidden=false;
   }).catch(()=>{});
@@ -2450,18 +2470,23 @@ function buildCityMap(){
   document.getElementById('pulseMonthTitle').innerHTML=esc(M.label)+' <em>&middot; '+b.year+' vs the same days of '+a.year+'</em>';
   const rows=[['Check-ins','checkins'],['Places','venues'],['New places','new_venues'],['Cities','cities'],['Countries','countries']];
   const d=(x,y)=>{if(!x&&!y)return '<span></span>'; const v=y-x, p=x?Math.round(100*v/x):null;
-    return '<span class="'+(v>0?'up':v<0?'dn':'')+'">'+(v>0?'+':'')+v.toLocaleString()+(p!=null&&v?' <small>('+(p>0?'+':'')+p+'%)</small>':'')+'</span>';};
-  document.getElementById('pulseMonth').innerHTML='<div class="pm-row h"><span style="text-align:left"></span><span>'+b.year+'</span><span>'+a.year+'</span><span>Δ</span></div>'+
-    rows.map(([l,k])=>'<div class="pm-row"><span style="text-align:left">'+l+'</span><b>'+b[k].toLocaleString()+'</b><span>'+a[k].toLocaleString()+'</span>'+d(a[k],b[k])+'</div>').join('');
+    return '<span class="pm-d '+(v>0?'up':v<0?'dn':'')+'">'+(v>0?'+':'')+v.toLocaleString()+(p!=null&&v?' ('+(p>0?'+':'')+p+'%)':'')+'</span>';};
+  // each pair has its own scale: the longer of the two bars fills the row
+  const bar=(n,m,cls)=>'<div class="pm-b'+cls+'"><i style="width:calc((100% - 52px)*'+(m?n/m:0).toFixed(3)+')"></i>'+n.toLocaleString()+'</div>';
+  document.getElementById('pulseMonth').innerHTML='<div class="pm-key"><span><i></i>'+b.year+'</span><span><i class="p"></i>'+a.year+'</span></div>'+
+    rows.map(([l,k])=>{const m=Math.max(a[k],b[k]);return '<div class="pm-row"><span>'+l+'</span><div>'+bar(b[k],m,' now')+bar(a[k],m,'')+'</div>'+d(a[k],b[k])+'</div>';}).join('');
   const F=P.firsts;
   document.getElementById('pulseFirstTitle').innerHTML='First times <em>&middot; last '+F.window+' days</em>';
-  const kpi=(n,l)=>'<div class="pf-kpi"><b>'+n.toLocaleString()+'</b><span>'+l+'</span></div>';
-  let h='<div class="pf-kpis">'+kpi(F.venues,'new places')+kpi(F.cities.length,'new cities')+kpi(F.countries.length,'new countries')+kpi(F.categories.length,'new categories')+'</div>';
-  if(F.cities.length) h+='<div class="pf-line"><em>Cities</em>'+F.cities.map(([c,co])=>flagHtml(co)+' '+esc(c)).join(', ')+'</div>';
-  if(F.countries.length) h+='<div class="pf-line"><em>Countries</em>'+F.countries.map(c=>flagHtml(c)+' '+esc(c)).join(', ')+'</div>';
-  if(F.categories.length) h+='<div class="pf-line"><em>Categories</em>'+F.categories.map(esc).join(', ')+'</div>';
-  if(F.venue_sample.length) h+='<div class="pf-line"><em>Latest new</em>'+F.venue_sample.map(([n,c,v])=>(v?'<a href="/venue.html#'+esc(v)+'">'+esc(n)+'</a>':esc(n))+(c?' <span style="color:var(--muted)">· '+esc(c)+'</span>':'')+closedTag(v)).join(', ')+'</div>';
-  if(!F.venues) h+='<div class="pf-line">Nothing new in the last '+F.window+' days.</div>';
+  const kpi=(n,one,many)=>'<div class="hm-t'+(n?'':' zero')+'"><b>'+n.toLocaleString()+'</b><span>'+(n===1?one:many)+'</span></div>';
+  const sec=(t,a)=>a.length?'<div class="pf-sec"><div class="hm-h">'+t+'</div><div class="hm-chips">'+a.join('')+'</div></div>':'';
+  const chip=x=>'<span class="hm-chip">'+x+'</span>';
+  let h='<div class="hm-tiles">'+kpi(F.venues,'new place','new places')+kpi(F.cities.length,'new city','new cities')+kpi(F.countries.length,'new country','new countries')+kpi(F.categories.length,'new category','new categories')+'</div>';
+  h+=sec('Cities',F.cities.map(([c,co])=>chip(flagHtml(co)+' '+esc(c))));
+  h+=sec('Countries',F.countries.map(c=>chip(flagHtml(c)+' '+esc(c))));
+  h+=sec('Categories',F.categories.map(c=>chip(esc(c))));
+  h+=sec('Latest new',F.venue_sample.map(([n,c,v])=>{const x='<span>'+esc(n)+(c?' <small>'+esc(c)+'</small>':'')+closedTag(v)+'</span>';
+    return v?'<a class="hm-chip" href="/venue.html#'+esc(v)+'">'+x+'</a>':chip(x);}));
+  if(!F.venues) h+='<div class="pf-sec hm-kept">Nothing new in the last '+F.window+' days.</div>';
   document.getElementById('pulseFirsts').innerHTML=h;
 })();
 
@@ -2475,18 +2500,15 @@ function buildCityMap(){
     var best=o.best.t,goal=o.goal;
     var pct=Math.max(2,Math.min(100,Math.abs(best)/Math.abs(goal)*100));
     var left=Math.round(Math.abs(goal-best)*10)/10;
-    var ticks=o.badges.map(function(b){return '<i style="left:'+(Math.abs(b.t)/Math.abs(goal)*100)+'%"></i>';}).join('');
-    var badges=o.badges.map(function(b){
+    var marks=o.badges.map(function(b){
       var tip=b.first?('first: '+b.first.city+', '+b.first.date+' · '+b.days+' day'+(b.days===1?'':'s')):'not yet';
-      return '<span class="th-b'+(b.first?' on':'')+'" title="'+esc(tip)+'">'+(b.first?'✓ ':'')+sign(b.t)+'°</span>';
+      return '<i class="th-m'+(b.first?' on':'')+'" style="left:'+(Math.abs(b.t)/Math.abs(goal)*100)+'%" title="'+esc(tip)+'"><em>'+sign(b.t)+'°</em></i>';
     }).join('');
-    var st=o.streak&&o.streak.days>1?'<div class="th-streak">Longest run: <b>'+o.streak.days+' days</b> '+(cls==='th-heat'?'at +30° or more':'below 0° all day')+' · '+esc(o.streak.from)+' → '+esc(o.streak.to)+'</div>':'';
-    return '<div class="'+cls+'"><div class="th-head"><span class="th-k">'+label+'</span><span class="th-left">goal '+sign(goal)+'°'+(left>0?' · '+left+'° to go':' · done')+'</span></div>'
+    var st=o.streak&&o.streak.days>1?'<div class="th-streak">Longest run: <b>'+o.streak.days+' days</b> '+(cls==='th-heat'?'at +30° or more':'below 0° all day')+' · '+'<span style="white-space:nowrap">'+esc(o.streak.from)+' →</span> <span style="white-space:nowrap">'+esc(o.streak.to)+'</span></div>':'';
+    return '<div class="th-p '+cls+'"><div class="th-head"><span class="th-k">'+label+'</span><span class="th-left">goal '+sign(goal)+'°'+(left>0?' · '+left+'° to go':' · done')+'</span></div>'
       +'<div class="th-v">'+fmt(best)+'<small>°C</small></div>'
       +'<div class="th-sub">'+esc(o.best.city)+(o.best.country?', '+esc(o.best.country):'')+' · '+esc(o.best.date)+'</div>'
-      +'<div class="th-bar"><span style="width:'+pct+'%"></span>'+ticks+'</div>'
-      +'<div class="th-scale"><span>0°</span><span>'+sign(goal)+'°</span></div>'
-      +'<div class="th-badges">'+badges+'</div>'+st+'</div>';
+      +'<div class="th-track"><span style="width:'+pct+'%"></span><b class="th-z" style="font-weight:400">0°</b>'+marks+'</div>'+st+'</div>';
   }
   document.getElementById('thGrid').innerHTML=side('th-heat','Heat · day max',H.heat)+side('th-cold','Frost · night min',H.cold);
 })();
@@ -2497,19 +2519,16 @@ function buildCityMap(){
   document.getElementById('s-peaks').style.display='';
   function m(x){return (x<0?'−':'')+Math.abs(x).toLocaleString('en-US')+' m';}
   var goal=P.goal||8849,b=P.best;
-  var ticks=P.badges.map(function(x){return '<i style="left:'+(x.m/goal*100)+'%"></i>';}).join('');
-  var badges=P.badges.map(function(x){
+  var marks=P.badges.map(function(x){
     var tip=x.first?('first: '+x.first.city+', '+x.first.date):'not yet';
-    return '<span class="th-b'+(x.first?' on':'')+'" title="'+esc(tip)+'">'+(x.first?'✓ ':'')+x.m.toLocaleString('en-US')+'</span>';
+    return '<i class="th-m'+(x.first?' on':'')+'" style="left:'+(x.m/goal*100)+'%" title="'+esc(x.m.toLocaleString('en-US')+' m · '+tip)+'"><em'+(x.m<1000?' style="transform:translateX(-70%)"':'')+'>'+(x.m<1000?x.m:x.m/1000+'k')+'</em></i>';
   }).join('');
   var pins=(P.summit_pins||[]).length?'<div class="th-note">⛰ Summit pins seen from below, not counted: '+P.summit_pins.map(function(p){return esc(p.venue)+' '+m(p.m);}).join(' · ')+'</div>':'';
-  var left='<div class="th-peak"><div class="th-head"><span class="th-k">Highest check-in</span><span class="th-left">Everest '+m(goal)+' · '+m(goal-b.m)+' to go</span></div>'
+  var left='<div class="th-p th-peak"><div class="th-head"><span class="th-k">Highest check-in</span><span class="th-left">Everest '+m(goal)+' · '+m(goal-b.m)+' to go</span></div>'
     +'<div class="th-v">'+b.m.toLocaleString('en-US')+'<small>m</small></div>'
     +'<div class="th-sub">'+esc(b.venue)+' · '+esc(b.city)+(b.country?', '+esc(b.country):'')+' · '+esc(b.date)+'</div>'
-    +'<div class="th-bar"><span style="width:'+Math.max(2,b.m/goal*100)+'%"></span>'+ticks+'</div>'
-    +'<div class="th-scale"><span>0 m</span><span>'+m(goal)+'</span></div>'
-    +'<div class="th-badges">'+badges+'</div>'+pins+'</div>';
-  var right='<div>'+P.continents.map(function(c){
+    +'<div class="th-track"><span style="width:'+Math.max(2,b.m/goal*100)+'%"></span><b class="th-z" style="font-weight:400">0</b>'+marks+'<b class="th-z r" style="font-weight:400">'+m(goal)+'</b></div>'+pins+'</div>';
+  var right='<div class="th-p">'+P.continents.map(function(c){
     var pk=c.peak||['',0],h='<div class="th-cont"><span class="c">'+esc(c.continent)+'</span><div class="bar"><span style="width:'+(pk[1]?Math.max(2,Math.min(100,c.high.m/pk[1]*100)):0)+'%"></span></div><span class="m">'+m(c.high.m)+'</span>'
       +'<span class="p">'+esc(c.high.city)+(pk[0]?' · '+esc(pk[0])+' '+m(pk[1]):'')+'</span></div>';
     if(c.low){var dp=c.deepest||['',0];h+='<div class="th-cont"><span class="c">↓ below sea</span><div class="bar low"><span style="width:'+(dp[1]?Math.max(2,Math.min(100,c.low.m/dp[1]*100)):0)+'%"></span></div><span class="m">'+m(c.low.m)+'</span>'
