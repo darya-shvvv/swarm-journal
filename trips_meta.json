@@ -731,8 +731,8 @@
       "Saint Petersburg",
       "Vyborg",
       "Peterhof",
-      "Pushkin",
       "Kronshtadt",
+      "Pushkin",
       "Lomonosov",
       "Hrodna",
       "Domoshany",
@@ -1159,7 +1159,7 @@
   },
   {
     "id": 20,
-    "name": "Big weekend - winter SPB 🚌",
+    "name": "Big weekend - winter SPB ✈️",
     "start_date": "2026-01-16",
     "end_date": "2026-01-19",
     "start_ts": 1768589915,
@@ -1347,7 +1347,7 @@
   },
   {
     "id": 23,
-    "name": "В Москве на патриках 🚌",
+    "name": "В Москве на патриках ✈️",
     "start_date": "2026-02-26",
     "end_date": "2026-03-01",
     "start_ts": 1772133788,
@@ -1659,7 +1659,7 @@
   },
   {
     "id": 28,
-    "name": "Uzbekistan + Russia + 1 more 🚌",
+    "name": "Uzbekistan + Russia + 1 more ✈️",
     "start_date": "2026-04-24",
     "end_date": "2026-05-06",
     "start_ts": 1777058776,
