@@ -116,7 +116,7 @@ section{margin-top:52px;}
 .trip-cover.none{aspect-ratio:auto;height:6px;background:linear-gradient(90deg,#f6d38b,#ff9a6b 55%,#ff6fae);opacity:.7;}
 .trip-body{padding:12px 16px 14px;}
 .trip-name{color:#f6b98b;}
-.photos{grid-template-columns:repeat(4,1fr);}
+.photos{grid-template-columns:repeat(4,minmax(0,1fr));}
 .photos img{border-radius:12px;}
 .photos img:first-child{grid-column:span 2;grid-row:span 2;height:100%;aspect-ratio:auto;contain:size;}
 .log-btn:hover,.more-btn:hover{border-color:#ff9a6b;}
@@ -152,11 +152,37 @@ a.chip:hover{border-color:#ff9a6b;color:#ff9a6b;}
 .lb-p{left:16px;top:50%;transform:translateY(-50%);}
 .lb-n{right:16px;top:50%;transform:translateY(-50%);}
 @media(max-width:700px){.lmap{height:340px;}.lb-p,.lb-n{top:auto;bottom:52px;transform:none;}}
-@media(max-width:700px){.cmap text{font-size:26px;stroke-width:5px;}.cmap circle{transform-box:fill-box;}.kpis{grid-template-columns:1fr 1fr;}.photos{grid-template-columns:repeat(3,1fr);}.hero{min-height:340px;}.yr-bar .yr-lbl{font-size:.42rem;writing-mode:vertical-rl;transform:rotate(180deg);}.yr-bar .yr-n{display:none;}}
+@media(max-width:700px){.cmap text{font-size:26px;stroke-width:5px;}.cmap circle{transform-box:fill-box;}.kpis{grid-template-columns:1fr 1fr;}.photos{grid-template-columns:repeat(3,minmax(0,1fr));}.hero{min-height:340px;}.yr-bar .yr-lbl{font-size:.42rem;writing-mode:vertical-rl;transform:rotate(180deg);}.yr-bar .yr-n{display:none;}}
 @media(max-width:600px){.wrap{padding:6px 16px 90px;}.hero-in{padding:96px 16px 26px;}}
+/* light theme */
+body.light{--bg:#e9e4dc;--card:#f0ece3;--card2:#e5e0d7;--border:#aaa49a;--gold:#7a3e00;--teal:#155c58;--rose:#a2303f;--muted:#54576a;--text:#15172a;--text2:#373b58;--accent:#94401f;--sun:linear-gradient(135deg,#a8661a 0%,#c4552d 55%,#b8336a 100%);--cool:linear-gradient(135deg,#1d5aa6,#5a45ad);--sea:linear-gradient(135deg,#155c58,#1d5aa6);}
+body.light .crumb{background:rgba(240,236,227,.92);}
+body.light .wrap .hero-name{background-image:var(--sun);}
+/* the header stays a dark photo with light text */
+body.light .hero::after{background:linear-gradient(180deg,rgba(10,12,18,.15),rgba(10,12,18,.6));}
+body.light .hero-bg.none{background:radial-gradient(ellipse at 30% 20%,rgba(255,154,107,.3),transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(255,111,174,.22),transparent 60%),#1b1822;}
+body.light .kpi{background:var(--card);}
+body.light .kpi-num{background-image:var(--sun);}
+body.light .sec-h,body.light .rank-n,body.light .trip-name,body.light .yr-bar .yr-n,body.light a.chip:hover{color:var(--accent);}
+body.light .yr-bar .bar{background:linear-gradient(180deg,#c4552d,#d9a04a);}
+body.light .yr-bar.zero .bar{background:var(--border);}
+body.light .yr-bar.home .bar{background:linear-gradient(180deg,#3aa892,#1f7a6b);}
+body.light .legend i{background:#2a8c7c;}
+body.light .cmap circle{fill:#c4552d;}
+body.light .cmap circle.hot{fill:#a8661a;}
+body.light .cmap text{fill:var(--text);stroke:var(--card);}
+body.light .shout{color:var(--text);}
+body.light .log-r{border-bottom-color:rgba(0,0,0,.09);}
+body.light .log-r .d b{color:var(--muted);}
+body.light a.chip{border-color:#b89468;color:var(--gold);}
+body.light a.chip b{color:#6e4a22;}
+body.light .lmap .leaflet-bar a{color:#e0e2ec;border-bottom-color:#222738;}
+body.light .lmap .leaflet-bar a:hover{background:#181a24;color:#ff9a6b;}
+body.light .lb{--border:#3a4058;--text:#e0e2ec;}
 </style>
 <style data-closed>.closed-tag,.score-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:.5rem;font-weight:400;letter-spacing:.04em;line-height:1.4;color:#ef4444;-webkit-text-fill-color:#ef4444;border:1px solid rgba(239,68,68,.45);border-radius:3px;padding:1px 4px;margin-left:5px;vertical-align:middle;white-space:nowrap;text-transform:none;flex:none;}body.light .closed-tag:not(.pd *){color:#a82a28;-webkit-text-fill-color:#a82a28;border-color:rgba(168,42,40,.5);}:has(>.nt){display:flex!important;align-items:center;min-width:0;}.nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.score-tag{color:var(--gold,#e8b86d);-webkit-text-fill-color:currentcolor;border:0;padding:0;font-size:.6rem;}.sc{font-family:'DM Mono',monospace;font-size:.66rem;font-weight:400;color:var(--gold,#e8b86d);min-width:42px;text-align:right;white-space:nowrap;flex:none;}</style><script data-thumbs>window.pixT=function(u){return u?String(u).replace(/\/pix\/(?!t\/)/,'/pix/t/'):u};addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf('/pix/t/')>0)i.src=i.src.replace('/pix/t/','/pix/')},true);addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[style*="/pix/t/"]').forEach(function(el){var m=/url\(['"]?([^'")]*\/pix\/t\/[^'")]*)/.exec(el.style.backgroundImage||'');if(!m)return;var p=new Image();p.onerror=function(){el.style.backgroundImage="url('"+m[1].replace('/pix/t/','/pix/')+"')"};p.src=m[1]})})</script><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d13"><script>if('serviceWorker'in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script>addEventListener('keydown',function(e){var k=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey,c=(e.ctrlKey||e.metaKey)&&e.key==='k';if(!k&&!c)return;var t=e.target,n=t&&t.tagName;if(k&&(n==='INPUT'||n==='TEXTAREA'||n==='SELECT'||(t&&t.isContentEditable)))return;if(window.openSearch){if(k){e.preventDefault();window.openSearch()}return}var q=document.getElementById('qInput');e.preventDefault();if(q){q.focus();q.select()}else location.href='/search.html'})</script><meta property="og:site_name" content="Check-in Journal"><meta property="og:image" content="https://pub-ef0c742e8c7e437ea1081cd9a05586cd.r2.dev/pix/1413067054_tcTpyhbfXV89suRW5YGbC_KAbL7Dw3REqlnb5zH1mtI.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tiraspol — Check-in Journal","url":"https://swarm-journal.pages.dev/city-tiraspol","isPartOf":{"@type":"WebSite","name":"Check-in Journal","url":"https://swarm-journal.pages.dev/"},"description":"21 check-ins at 21 venues in Tiraspol, Moldova.","about":{"@type":"City","name":"Tiraspol"}}</script></head>
 <body>
+<script>try{document.body.classList.toggle('light',localStorage.getItem('fsq-theme')==='light');}catch(e){}</script>
 <a class="crumb" href="/country-md.html">← Moldova</a>
 <header class="hero"><div class="hero-bg" style="background-image:url('https://pub-ef0c742e8c7e437ea1081cd9a05586cd.r2.dev/pix/t/1413067054_FugFDrXPGUP2rPJV5PO-kN0sl9_-p2vKKiKmlxe0p-Y.jpg')"></div><div class="hero-in">
 <div class="hero-flag"><span class="fi fi-md"></span></div>

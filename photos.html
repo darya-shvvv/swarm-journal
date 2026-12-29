@@ -168,9 +168,21 @@ a{color:inherit;text-decoration:none;}
   .ph-tooltip{display:none;}
   #tipPhotosSection{padding:0 8px 24px!important;}
 }
+/* light theme */
+body.light{--bg:#e9e4dc;--card:#f0ece3;--card2:#e5e0d7;--border:#aaa49a;--gold:#7a3e00;--teal:#155c58;--rose:#a2303f;--muted:#54576a;--text:#15172a;--text2:#373b58;--accent:#94401f;--sun:linear-gradient(135deg,#a8661a 0%,#c4552d 55%,#b8336a 100%);--cool:linear-gradient(135deg,#1d5aa6,#5a45ad);--sea:linear-gradient(135deg,#155c58,#1d5aa6);}
+body.light .crumb{background:rgba(240,236,227,.92);}
+body.light .wrap .hero-name{background-image:var(--sun);}
+body.light .page-hero h1{color:var(--text);}
+body.light .page-hero h1 em{background-image:var(--sun);}
+body.light .ph-chip{color:var(--text);}
+body.light .country-share{background:var(--sun);}
+body.light .gs-btn kbd,body.light .gs-esc-hint{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.2);}
+body.light .side-nav{background:rgba(220,215,208,.97);}
+body.light .side-nav a:hover{background:rgba(0,0,0,.08);}
 </style>
 <script data-thumbs>window.pixT=function(u){return u?String(u).replace(/\/pix\/(?!t\/)/,'/pix/t/'):u};addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf('/pix/t/')>0)i.src=i.src.replace('/pix/t/','/pix/')},true);addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[style*="/pix/t/"]').forEach(function(el){var m=/url\(['"]?([^'")]*\/pix\/t\/[^'")]*)/.exec(el.style.backgroundImage||'');if(!m)return;var p=new Image();p.onerror=function(){el.style.backgroundImage="url('"+m[1].replace('/pix/t/','/pix/')+"')"};p.src=m[1]})})</script><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d13"><script>if('serviceWorker'in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script>addEventListener('keydown',function(e){var k=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey,c=(e.ctrlKey||e.metaKey)&&e.key==='k';if(!k&&!c)return;var t=e.target,n=t&&t.tagName;if(k&&(n==='INPUT'||n==='TEXTAREA'||n==='SELECT'||(t&&t.isContentEditable)))return;if(window.openSearch){if(k){e.preventDefault();window.openSearch()}return}var q=document.getElementById('qInput');e.preventDefault();if(q){q.focus();q.select()}else location.href='/search.html'})</script><meta property="og:image" content="https://swarm-journal.pages.dev/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Photos — Check-in Journal","url":"https://swarm-journal.pages.dev/photos","isPartOf":{"@type":"WebSite","name":"Check-in Journal","url":"https://swarm-journal.pages.dev/"},"description":"Venue and place photos from Foursquare check-ins, organised by trip and location across 6 countries."}</script></head>
 <body>
+<script>try{document.body.classList.toggle('light',localStorage.getItem('fsq-theme')==='light');}catch(e){}</script>
 
 <nav class="topnav">
   <a href="index.html" class="topnav-logo">Check-in Journal</a>
