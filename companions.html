@@ -31,6 +31,9 @@ body.light .side-nav a:hover,body.light .side-nav button:hover{background:rgba(0
 body.light .heatmap-tooltip,body.light .map-status{background:rgba(220,215,208,0.97);}
 body.light .card{box-shadow:0 2px 8px rgba(0,0,0,.10);}
 body.light a{color:var(--teal);}
+body.light{--like:#a32a63;}
+body.light .topnav a:visited{color:#54576a;}
+body.light .topnav-logo:visited{color:#7a3e00;}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
 .topnav{display:flex;align-items:center;gap:20px;padding:18px 56px;border-bottom:1px solid var(--border);background:var(--card);}
@@ -50,7 +53,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min
 .gs-input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.95rem;}
 .gs-input::placeholder{color:var(--muted);}
 .gs-esc-hint{font-family:'DM Mono',monospace;font-size:.52rem;color:var(--muted);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:3px;padding:2px 6px;cursor:pointer;flex-shrink:0;}
-.topnav a:visited{color:#4a5270;}
+.topnav a:visited{color:#8790b4;}
 .topnav-logo:visited{color:#e8b86d;}
 /* ── People strip (replaces the sticky sidebar that covered the log on phones) ── */
 /* desktop: the avatars wrap onto a second row; phones: a swipeable row with no scrollbar */
@@ -203,7 +206,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
   .cc-flags{justify-content:flex-start;}
 }
 </style>
-<style data-closed>.closed-tag,.score-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:.5rem;font-weight:400;letter-spacing:.04em;line-height:1.4;color:#ef4444;-webkit-text-fill-color:#ef4444;border:1px solid rgba(239,68,68,.45);border-radius:3px;padding:1px 4px;margin-left:5px;vertical-align:middle;white-space:nowrap;text-transform:none;flex:none;}:has(>.nt){display:flex!important;align-items:center;min-width:0;}.nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.score-tag{color:var(--gold,#e8b86d);-webkit-text-fill-color:currentcolor;border:0;padding:0;font-size:.6rem;}.sc{font-family:'DM Mono',monospace;font-size:.66rem;font-weight:400;color:var(--gold,#e8b86d);min-width:42px;text-align:right;white-space:nowrap;flex:none;}</style><script src="/closed-c3243449.js"></script><script>window.closedTag=function(id){return id&&(id===true||(window.CLOSED&&CLOSED.has(id)))?"<span class=\"closed-tag\" title=\"This place is closed\">CLOSED<\/span>":''};</script><script>window.SCORES={};window.scoreTag=function(s,big){s=typeof s==='string'?SCORES[s]:s;return s?'<span class="score-tag" title="Foursquare rating, out of 10">'+(big?'Foursquare ':'')+'★ '+s.toFixed(1)+'<\/span>':''};window.scoreCell=function(s){s=typeof s==='string'?SCORES[s]:s;return s?'<span class="sc" title="Foursquare rating, out of 10">★ '+s.toFixed(1)+'<\/span>':'<span class="sc"><\/span>'};</script><script data-thumbs>window.pixT=function(u){return u?String(u).replace(/\/pix\/(?!t\/)/,'/pix/t/'):u};addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf('/pix/t/')>0)i.src=i.src.replace('/pix/t/','/pix/')},true);addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[style*="/pix/t/"]').forEach(function(el){var m=/url\(['"]?([^'")]*\/pix\/t\/[^'")]*)/.exec(el.style.backgroundImage||'');if(!m)return;var p=new Image();p.onerror=function(){el.style.backgroundImage="url('"+m[1].replace('/pix/t/','/pix/')+"')"};p.src=m[1]})})</script><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d13"><script>if('serviceWorker'in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script>addEventListener('keydown',function(e){var k=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey,c=(e.ctrlKey||e.metaKey)&&e.key==='k';if(!k&&!c)return;var t=e.target,n=t&&t.tagName;if(k&&(n==='INPUT'||n==='TEXTAREA'||n==='SELECT'||(t&&t.isContentEditable)))return;if(window.openSearch){if(k){e.preventDefault();window.openSearch()}return}var q=document.getElementById('qInput');e.preventDefault();if(q){q.focus();q.select()}else location.href='/search.html'})</script><meta property="og:image" content="https://swarm-journal.pages.dev/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Companions — Check-in Journal","url":"https://swarm-journal.pages.dev/companions","isPartOf":{"@type":"WebSite","name":"Check-in Journal","url":"https://swarm-journal.pages.dev/"},"description":"Travel companions ranked by shared check-ins, with country breakdown and yearly social mix analytics. Solo vs together trends over time."}</script></head>
+<style data-closed>.closed-tag,.score-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:.5rem;font-weight:400;letter-spacing:.04em;line-height:1.4;color:#ef4444;-webkit-text-fill-color:#ef4444;border:1px solid rgba(239,68,68,.45);border-radius:3px;padding:1px 4px;margin-left:5px;vertical-align:middle;white-space:nowrap;text-transform:none;flex:none;}body.light .closed-tag:not(.pd *){color:#a82a28;-webkit-text-fill-color:#a82a28;border-color:rgba(168,42,40,.5);}:has(>.nt){display:flex!important;align-items:center;min-width:0;}.nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.score-tag{color:var(--gold,#e8b86d);-webkit-text-fill-color:currentcolor;border:0;padding:0;font-size:.6rem;}.sc{font-family:'DM Mono',monospace;font-size:.66rem;font-weight:400;color:var(--gold,#e8b86d);min-width:42px;text-align:right;white-space:nowrap;flex:none;}</style><script src="/closed-c3243449.js"></script><script>window.closedTag=function(id){return id&&(id===true||(window.CLOSED&&CLOSED.has(id)))?"<span class=\"closed-tag\" title=\"This place is closed\">CLOSED<\/span>":''};</script><script>window.SCORES={};window.scoreTag=function(s,big){s=typeof s==='string'?SCORES[s]:s;return s?'<span class="score-tag" title="Foursquare rating, out of 10">'+(big?'Foursquare ':'')+'★ '+s.toFixed(1)+'<\/span>':''};window.scoreCell=function(s){s=typeof s==='string'?SCORES[s]:s;return s?'<span class="sc" title="Foursquare rating, out of 10">★ '+s.toFixed(1)+'<\/span>':'<span class="sc"><\/span>'};</script><script data-thumbs>window.pixT=function(u){return u?String(u).replace(/\/pix\/(?!t\/)/,'/pix/t/'):u};addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf('/pix/t/')>0)i.src=i.src.replace('/pix/t/','/pix/')},true);addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[style*="/pix/t/"]').forEach(function(el){var m=/url\(['"]?([^'")]*\/pix\/t\/[^'")]*)/.exec(el.style.backgroundImage||'');if(!m)return;var p=new Image();p.onerror=function(){el.style.backgroundImage="url('"+m[1].replace('/pix/t/','/pix/')+"')"};p.src=m[1]})})</script><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d13"><script>if('serviceWorker'in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script>addEventListener('keydown',function(e){var k=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey,c=(e.ctrlKey||e.metaKey)&&e.key==='k';if(!k&&!c)return;var t=e.target,n=t&&t.tagName;if(k&&(n==='INPUT'||n==='TEXTAREA'||n==='SELECT'||(t&&t.isContentEditable)))return;if(window.openSearch){if(k){e.preventDefault();window.openSearch()}return}var q=document.getElementById('qInput');e.preventDefault();if(q){q.focus();q.select()}else location.href='/search.html'})</script><meta property="og:image" content="https://swarm-journal.pages.dev/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Companions — Check-in Journal","url":"https://swarm-journal.pages.dev/companions","isPartOf":{"@type":"WebSite","name":"Check-in Journal","url":"https://swarm-journal.pages.dev/"},"description":"Travel companions ranked by shared check-ins, with country breakdown and yearly social mix analytics. Solo vs together trends over time."}</script></head>
 <body>
 <nav class="topnav">
   <a href="index.html" class="topnav-logo">Check-in Journal</a>
@@ -410,10 +413,10 @@ function show(idx){
       ${uid?`<a class="person-name" href="https://foursquare.com/user/${uid}" target="_blank" rel="noopener">${esc(name)}</a>`:`<div class="person-name">${esc(name)}</div>`}
     </div></div>
     <div class="pf-kpis">
-      <div class="pf-kpi"><b>${count.toLocaleString()}</b><span>check-ins together</span></div>
+      <div class="pf-kpi"><b>${count.toLocaleString()}</b><span>check-in${count===1?'':'s'} together</span></div>
       <div class="pf-kpi"><b>${yrs<1?Math.max(1,Math.round(yrs*12))+' mo':Math.round(yrs)+' yr'+(Math.round(yrs)===1?'':'s')}</b><span>from first to latest</span></div>
-      <div class="pf-kpi"><b>${nCities}</b><span>cities · ${nCtry} countr${nCtry===1?'y':'ies'}</span></div>
-      <div class="pf-kpi"><b>${together.length}</b><span>trips together</span></div>
+      <div class="pf-kpi"><b>${nCities}</b><span>${nCities===1?'city':'cities'} · ${nCtry} countr${nCtry===1?'y':'ies'}</span></div>
+      <div class="pf-kpi"><b>${together.length}</b><span>trip${together.length===1?'':'s'} together</span></div>
       ${LIKED_BY[uid]?`<div class="pf-kpi"><b>♥ ${LIKED_BY[uid].toLocaleString()}</b><span>of your check-ins liked</span></div>`:''}
     </div>
     <div class="bento">
@@ -563,7 +566,7 @@ show(idx>=0?idx:0);
     const mx=LIKERS[0][2];
     const likerRow=([id,nm,c])=>`<div class="cc-row" style="grid-template-columns:minmax(0,200px) 1fr 50px">
       <div class="cc-name">${esc(nm)}</div><div style="height:6px;border-radius:3px;background:var(--card);overflow:hidden"><i style="display:block;height:100%;width:${Math.round(100*c/mx)}%;background:linear-gradient(90deg,#ff6fae,#ff9a6b)"></i></div>
-      <div style="font-family:'DM Mono',monospace;font-size:.7rem;color:#ff8fbf;text-align:right">♥ ${c.toLocaleString()}</div></div>`;
+      <div style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--like,#ff8fbf);text-align:right">♥ ${c.toLocaleString()}</div></div>`;
     const showLikers=all=>{
       document.getElementById('likersList').innerHTML=(all?LIKERS:LIKERS.slice(0,20)).map(likerRow).join('')+
         (!all&&LIKERS.length>20?`<button class="more-btn" onclick="showAllLikers()">SHOW ALL ${LIKERS.length} ▾</button>`:'');
@@ -594,10 +597,11 @@ show(idx>=0?idx:0);
     document.getElementById('reachCard').style.display='';
     const list=document.getElementById('reachList'), mapEl=document.getElementById('reachMap');
     let lay=null, G=null, pick=RC[0].name;
+    const pl=(n,one,many)=>n+' '+(+n===1?one:many);
     list.innerHTML=RC.map((c,i)=>`<button type="button" class="cc-row reach-row${i===0?' on':''}" data-i="${i}" aria-pressed="${i===0}">
         <div class="cc-name">${esc(c.name)}</div>
         <div class="cc-flags" style="justify-content:flex-start;gap:6px">${c.country_list.slice(0,14).map(co=>flagHtml(co,'1.05em')).join('')}</div>
-        <div class="reach-n">${(CN[c.name]||[])[6]??c.countries} countries · ${c.regions} regions · ${(CN[c.name]||[])[5]??c.cities} cities · ${((CN[c.name]||[])[1]??c.checkins).toLocaleString('en-US')} together</div>
+        <div class="reach-n">${pl((CN[c.name]||[])[6]??c.countries,'country','countries')} · ${pl(c.regions,'region','regions')} · ${pl((CN[c.name]||[])[5]??c.cities,'city','cities')} · ${((CN[c.name]||[])[1]??c.checkins).toLocaleString('en-US')} together</div>
       </button>`).join('');
     const paint=()=>{ if(!lay) return; const on=new Set((RC.find(c=>c.name===pick)||{}).codes||[]);
       lay.setStyle(f=>on.has(f.properties.code)?{color:'#4ecdc4',weight:1,opacity:.9,fillColor:'#4ecdc4',fillOpacity:.5}
