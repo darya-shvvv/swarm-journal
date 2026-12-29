@@ -76,6 +76,11 @@ jobs:
   update:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    # One update at a time: two overlapping runs both commit to the data repo and
+    # the later push fails. A run that arrives meanwhile waits for the first one.
+    concurrency:
+      group: update-dashboard
+      cancel-in-progress: false
 
     steps:
       # ── 1. Checkout public repo ───────────────────────────────────────────────

@@ -1,0 +1,3 @@
+{
+  "_comment": "checkin_id -> note. Checked in by mistake: the check-in stays in every list and count, is marked \"accidental check-in\", and only the kilometres skip it (metrics/distance.py)."
+}
