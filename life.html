@@ -63,11 +63,29 @@ a{color:var(--teal);}
 .legend button.on{border-color:var(--gold);}
 .legend button b{font-weight:400;color:var(--muted);}
 .note{color:var(--muted);font-size:.85rem;margin-top:18px;max-width:780px;}
+.reign{margin-top:44px;}
+.reign h2{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;line-height:1.15;}
+.reign>p{color:var(--muted);font-size:.9rem;margin:6px 0 18px;max-width:780px;}
+.rg-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px 22px;}
+.rg-row{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) 34px;gap:4px 14px;align-items:center;padding:6px 0;font-size:.86rem;line-height:1.3;}
+.rg-row a{color:var(--text);text-decoration:none;}.rg-row a:hover{color:var(--gold);}
+.rg-row small,.rg-one small{font-size:.92em;color:var(--muted);}
+.rg-row .bar{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));height:20px;border-radius:5px;background:rgba(255,255,255,.045);overflow:hidden;}
+.rg-row .bar i{background:var(--gold);margin-right:1px;cursor:pointer;}
+.rg-row .bar i.on{background:var(--teal);}
+.rg-row .num{font-family:'DM Mono',monospace;font-size:.78rem;color:var(--muted);text-align:right;}
+.rg-row .yrs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);white-space:nowrap;}
+.rg-say{min-height:1.5em;font-size:.86rem;margin-top:10px;}.rg-say b{color:var(--gold);font-weight:600;}
+.rg-one{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.rg-one a{font-size:.8rem;padding:5px 12px;border-radius:999px;background:var(--card2);color:var(--text);text-decoration:none;}
+.rg-one a:hover{color:var(--gold);}
+@media(max-width:700px){.rg-row{grid-template-columns:minmax(0,1fr) 28px;}.rg-row .who{grid-column:1/-1;}.rg-box{padding:14px;}}
 @media(max-width:700px){.wrap{padding:78px 12px 90px;}.chart{grid-template-columns:92px minmax(0,1fr);}.labels div{padding:0 8px;font-size:.5rem;}.labels div.sub{font-size:.66rem;}.tools .key{margin-left:0;width:100%;}.kpi b{font-size:1.4rem;}}
 /* light theme */
 body.light{--bg:#e9e4dc;--card:#f0ece3;--card2:#e5e0d7;--border:#aaa49a;--gold:#7a3e00;--teal:#155c58;--rose:#a2303f;--muted:#54576a;--text:#15172a;--text2:#373b58;--accent:#94401f;--sun:linear-gradient(135deg,#a8661a 0%,#c4552d 55%,#b8336a 100%);--cool:linear-gradient(135deg,#1d5aa6,#5a45ad);--sea:linear-gradient(135deg,#155c58,#1d5aa6);}
 body.light .crumb{background:rgba(240,236,227,.92);}
 body.light .wrap .hero-name{background-image:var(--sun);}
+body.light .rg-row .bar{background:rgba(0,0,0,.06);}
 body.light .kpi b{background-image:var(--sun);}
 body.light .kpi:nth-child(2) b{background-image:var(--cool);}
 body.light .kpi:nth-child(3) b{background-image:var(--sea);}
@@ -78,7 +96,7 @@ body.light .trip-link:hover rect{fill:#15172a;}
 body.light .cursor{background:rgba(21,23,42,.7);box-shadow:none;}
 body.light .tip{background:rgba(240,236,227,.97);box-shadow:0 14px 40px rgba(0,0,0,.2);}
 </style>
-<script data-thumbs>window.pixT=function(u){return u?String(u).replace(/\/pix\/(?!t\/)/,'/pix/t/'):u};addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf('/pix/t/')>0)i.src=i.src.replace('/pix/t/','/pix/')},true);addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[style*="/pix/t/"]').forEach(function(el){var m=/url\(['"]?([^'")]*\/pix\/t\/[^'")]*)/.exec(el.style.backgroundImage||'');if(!m)return;var p=new Image();p.onerror=function(){el.style.backgroundImage="url('"+m[1].replace('/pix/t/','/pix/')+"')"};p.src=m[1]})})</script><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d13"><script>if('serviceWorker'in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script>addEventListener('keydown',function(e){var k=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey,c=(e.ctrlKey||e.metaKey)&&e.key==='k';if(!k&&!c)return;var t=e.target,n=t&&t.tagName;if(k&&(n==='INPUT'||n==='TEXTAREA'||n==='SELECT'||(t&&t.isContentEditable)))return;if(window.openSearch){if(k){e.preventDefault();window.openSearch()}return}var q=document.getElementById('qInput');e.preventDefault();if(q){q.focus();q.select()}else location.href='/search.html'})</script><meta property="og:title" content="Life in Stripes · Foursquare history"><meta property="og:url" content="https://swarm-journal.pages.dev/life"><meta property="og:type" content="website"><meta property="og:description" content="Twenty years of check-ins as parallel stripes: home, country, trips, rhythm, people, music."><meta property="og:site_name" content="Check-in Journal"><meta property="og:image" content="https://swarm-journal.pages.dev/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Life in Stripes · Foursquare history","url":"https://swarm-journal.pages.dev/life","isPartOf":{"@type":"WebSite","name":"Check-in Journal","url":"https://swarm-journal.pages.dev/"},"description":"Twenty years of check-ins as parallel stripes: home, country, trips, rhythm, people, music."}</script></head>
+<style data-closed>.closed-tag,.score-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:.5rem;font-weight:400;letter-spacing:.04em;line-height:1.4;color:#ef4444;-webkit-text-fill-color:#ef4444;border:1px solid rgba(239,68,68,.45);border-radius:3px;padding:1px 4px;margin-left:5px;vertical-align:middle;white-space:nowrap;text-transform:none;flex:none;}body.light .closed-tag:not(.pd *){color:#a82a28;-webkit-text-fill-color:#a82a28;border-color:rgba(168,42,40,.5);}.closed-tag.closed-tag.gone{color:var(--muted,#8b90a5)!important;-webkit-text-fill-color:currentcolor!important;border-color:currentcolor!important;}:has(>.nt){display:flex!important;align-items:center;min-width:0;}.nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.score-tag{color:var(--gold,#e8b86d);-webkit-text-fill-color:currentcolor;border:0;padding:0;font-size:.6rem;}.sc{font-family:'DM Mono',monospace;font-size:.66rem;font-weight:400;color:var(--gold,#e8b86d);min-width:42px;text-align:right;white-space:nowrap;flex:none;}</style><script src="/closed-f4de2628.js"></script><script>window.deletedTag=function(id){return id&&window.DELETED&&DELETED.has(id)?"<span class=\"closed-tag gone\" title=\"This place was deleted from Swarm, the check-in is kept\">DELETED FROM SWARM<\/span>":''};window.closedTag=function(id){return deletedTag(id)||(id&&(id===true||(window.CLOSED&&CLOSED.has(id)))?"<span class=\"closed-tag\" title=\"This place is closed\">CLOSED<\/span>":'')};</script><script>window.SCORES={};window.scoreTag=function(s,big){s=typeof s==='string'?SCORES[s]:s;return s?'<span class="score-tag" title="Foursquare rating, out of 10">'+(big?'Foursquare ':'')+'★ '+s.toFixed(1)+'<\/span>':''};window.scoreCell=function(s){s=typeof s==='string'?SCORES[s]:s;return s?'<span class="sc" title="Foursquare rating, out of 10">★ '+s.toFixed(1)+'<\/span>':'<span class="sc"><\/span>'};</script><script data-thumbs>window.pixT=function(u){return u?String(u).replace(/\/pix\/(?!t\/)/,'/pix/t/'):u};addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf('/pix/t/')>0)i.src=i.src.replace('/pix/t/','/pix/')},true);addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[style*="/pix/t/"]').forEach(function(el){var m=/url\(['"]?([^'")]*\/pix\/t\/[^'")]*)/.exec(el.style.backgroundImage||'');if(!m)return;var p=new Image();p.onerror=function(){el.style.backgroundImage="url('"+m[1].replace('/pix/t/','/pix/')+"')"};p.src=m[1]})})</script><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b0d13"><script>if('serviceWorker'in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script>addEventListener('keydown',function(e){var k=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey,c=(e.ctrlKey||e.metaKey)&&e.key==='k';if(!k&&!c)return;var t=e.target,n=t&&t.tagName;if(k&&(n==='INPUT'||n==='TEXTAREA'||n==='SELECT'||(t&&t.isContentEditable)))return;if(window.openSearch){if(k){e.preventDefault();window.openSearch()}return}var q=document.getElementById('qInput');e.preventDefault();if(q){q.focus();q.select()}else location.href='/search.html'})</script><meta property="og:title" content="Life in Stripes · Foursquare history"><meta property="og:url" content="https://swarm-journal.pages.dev/life"><meta property="og:type" content="website"><meta property="og:description" content="Twenty years of check-ins as parallel stripes: home, country, trips, rhythm, people, music."><meta property="og:site_name" content="Check-in Journal"><meta property="og:image" content="https://swarm-journal.pages.dev/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Life in Stripes · Foursquare history","url":"https://swarm-journal.pages.dev/life","isPartOf":{"@type":"WebSite","name":"Check-in Journal","url":"https://swarm-journal.pages.dev/"},"description":"Twenty years of check-ins as parallel stripes: home, country, trips, rhythm, people, music."}</script></head>
 <body>
 <script>try{document.body.classList.toggle('light',localStorage.getItem('fsq-theme')==='light');}catch(e){}</script>
 <a class="crumb" href="/stats.html">← stats</a>
@@ -93,9 +111,10 @@ body.light .tip{background:rgba(240,236,227,.97);box-shadow:0 14px 40px rgba(0,0
 <div class="legend" id="legend"></div>
 <p class="note">Hover anywhere for that day; click a trip to open it; click a country below to light up only its days. Country: the day's most-checked-in country — a day without check-ins keeps the previous one and is drawn faded; the most-lived countries get quiet colours so travel stands out. Density is check-ins per week; people rows show check-ins together per month.</p>
 </div>
+<div class="wrap reign" id="reign" style="padding-top:0;display:none"><h2>Who Reigned</h2><p id="rgLead"></p><div class="rg-box"><div id="rgRows"></div><div class="rg-say" id="rgSay"></div><div class="rg-one" id="rgOne"></div></div></div>
 <div class="tip" id="tip"></div>
 <script>
-const VER = "69cda987";
+const VER = "270805b7";
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const NS = 'http://www.w3.org/2000/svg';
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -208,6 +227,34 @@ function tipHtml(i) {
     row('with', ppl.join(' · ')) +
     row('music', mu ? esc(mu[1]) + ' <span style="color:var(--muted)">top of ' + mu[0] + '</span>' : '');
 }
+// ── Who reigned: the most visited place of every quarter (or month) ──
+function reign() {
+  const R = L.reign; if (!R || !R.cells || !R.cells.length) return;
+  document.getElementById('reign').style.display = '';
+  const C = R.cells, by = new Map(), per = R.unit === 'month' ? 12 : 4;
+  const when = c => (per === 12 ? MON[c[1] - 1] : 'Q' + c[1]) + ' ' + c[0];
+  C.forEach((c, i) => { if (!c[2]) return; if (!by.has(c[2])) by.set(c[2], []); by.get(c[2]).push(i); });
+  const link = v => '<a href="/venue.html#' + esc(v) + '">' + esc(R.venues[v][0]) + ' <small>' + esc(R.venues[v][1]) + '</small></a>' + closedTag(v);
+  const all = [...by], many = all.filter(x => x[1].length > 1), one = all.filter(x => x[1].length === 1);
+  const row = (name, idx) => '<div class="rg-row"><div class="who">' + name + '</div><div class="bar" style="--n:' + C.length + '">' + idx.map(i => '<i data-i="' + i + '" style="grid-area:1/' + (i + 1) + '"></i>').join('') + '</div><div class="num">' + idx.length + '</div></div>';
+  // a year label sits on its first period; labels that would touch are thinned out
+  const firsts = C.map((c, i) => [c[0], i]).filter((x, k) => !k || C[k - 1][0] !== x[0]);
+  if (C[0][1] !== 1 && firsts[1] && firsts[1][1] < C.length / 8) firsts.shift();   // a short first year has no room for its label
+  const step = Math.max(1, Math.ceil(firsts.length / 6));
+  document.getElementById('rgRows').innerHTML = many.map(x => row(link(x[0]), x[1])).join('')
+    + (one.length ? row('One ' + R.unit + ' only <small>' + one.length + (one.length === 1 ? ' place' : ' places') + '</small>', one.map(x => x[1][0])) : '')
+    + '<div class="rg-row"><div class="who"></div><div class="yrs" style="--n:' + C.length + '">' + firsts.filter((x, k) => k % step === 0).map(x => '<span style="grid-area:1/' + (x[1] + 1) + '">' + x[0] + '</span>').join('') + '</div><div></div></div>';
+  document.getElementById('rgLead').textContent = 'The most visited place of every ' + R.unit + '. Home, streets and bus lines are left out. Tap a cell to see who came second.';
+  document.getElementById('rgOne').innerHTML = one.map(x => { const c = C[x[1][0]]; return '<a href="/venue.html#' + esc(x[0]) + '">' + esc(R.venues[x[0]][0]) + ' <small>' + esc(R.venues[x[0]][1]) + ' · ' + when(c) + ' · ' + c[3] + '×</small>' + closedTag(x[0]) + '</a>'; }).join('');
+  const box = document.getElementById('rgRows');
+  const say = i => {
+    const c = C[i]; box.querySelectorAll('i.on').forEach(e => e.classList.remove('on')); box.querySelector('i[data-i="' + i + '"]').classList.add('on');
+    document.getElementById('rgSay').innerHTML = '<b>' + when(c) + '</b> ' + esc(R.venues[c[2]][0]) + ', ' + c[3] + (c[3] === 1 ? ' visit' : ' visits') + (c[4] ? (c[5] === c[3] ? ', level with ' + esc(c[4]) : ' · second: ' + esc(c[4]) + ', ' + c[5]) : '');
+  };
+  const on = ev => { const e = ev.target.closest('i[data-i]'); if (e) say(+e.dataset.i); };
+  box.addEventListener('mouseover', on); box.addEventListener('click', on);
+  let k = C.length - 1; while (k > 0 && !C[k][2]) k--; say(k);
+}
 const inner = document.getElementById('inner'), tip = document.getElementById('tip');
 inner.addEventListener('mousemove', ev => {
   const box = inner.getBoundingClientRect(), i = Math.max(0, Math.min(DAYS - 1, Math.floor((ev.clientX - box.left) / box.width * DAYS)));
@@ -231,7 +278,7 @@ fetch('life_data.json?v=' + VER).then(r => { if (!r.ok) throw new Error('HTTP ' 
   .then(j => {
     L = j; if (!L.days) throw new Error('no data');
     // phones start zoomed in at the latest years: 1× squeezes 19 years into ~270px
-    build(); setZoom(innerWidth < 700 ? 4 : 1);
+    build(); reign(); setZoom(innerWidth < 700 ? 4 : 1);
     requestAnimationFrame(() => { const sc = document.getElementById('scroll'); sc.scrollLeft = sc.scrollWidth; });
   })
   .catch(e => { document.getElementById('legend').innerHTML = '<p class="note">Could not load life_data.json (' + esc(e.message) + ').</p>'; });
