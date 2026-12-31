@@ -24,7 +24,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link rel="stylesheet" href="site-a16a334b.css">
+<link rel="stylesheet" href="site-2e04f2d8.css">
 <style>
 :root{--bg:#0b0d13;--card:#12151f;--card2:#181c28;--border:#222738;--gold:#e8b86d;--teal:#4ecdc4;--muted:#8790b4;--text:#cdd5f0;--text2:#7a85a8;}
 body.light{--bg:#ddd8cf;--card:#f0ece3;--card2:#e5e0d7;--border:#aaa49a;--gold:#7a3e00;--teal:#155c58;--muted:#54576a;--text:#15172a;--text2:#373b58;}
@@ -345,7 +345,7 @@ a.detail-city:hover{border-color:#ff9a6b;color:#ff9a6b;}
   <div class="list-header">
     <div>
       <h1>Trip Journal</h1>
-      <div class="list-meta">39 trips &nbsp;·&nbsp; updated 2026-12-31 00:21 UTC</div>
+      <div class="list-meta">39 trips &nbsp;·&nbsp; updated 2026-12-31 01:18 UTC</div>
     </div>
   </div>
   <div class="page-insight" id="page-insight"></div>
@@ -553,6 +553,19 @@ function loadTripCheckins(t){
   }
   return _ckShards[n];
 }
+// The shard starts loading while the cursor rests on a card, or as the finger lands on it.
+(function(){
+  let tm=0, last=null;
+  const warm=c=>{ const t=TRIPS.find(x=>'card-trip-'+x.id===c.id); if(t) loadTripCheckins(t).catch(()=>{}); };
+  const thrifty=navigator.connection&&navigator.connection.saveData;
+  document.addEventListener('pointerover',e=>{
+    const c=e.target.closest&&e.target.closest('.trip-card');
+    if(c===last) return;
+    clearTimeout(tm); last=c;
+    if(c&&e.pointerType==='mouse'&&!thrifty) tm=setTimeout(warm,90,c);
+  });
+  document.addEventListener('pointerdown',e=>{ const c=e.target.closest&&e.target.closest('.trip-card'); if(c) warm(c); });
+})();
 // Sound · Taste · Frame: Last.fm / Vivino / IMDb for this trip, from culture_data.json
 // (fetched once, on the first trip opened; a missing file just hides the card).
 let _culture = null;
@@ -1096,20 +1109,23 @@ document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key
 </script>
 <nav class="side-nav" aria-label="Page shortcuts">
   <a href="index.html"><span class="sn-icon">🏠</span><span class="sn-lbl">HOME</span></a>
-  <div class="sn-sep--pages"></div>
+  <div class="sn-grp">Journal</div>
   <a href="feed.html"><span class="sn-icon">📰</span><span class="sn-lbl">FEED</span></a>
   <a href="tips.html"><span class="sn-icon">💬</span><span class="sn-lbl">TIPS</span></a>
   <a href="ratings.html"><span class="sn-icon">⭐</span><span class="sn-lbl">RATED</span></a>
-  <a href="years.html"><span class="sn-icon">🗓️</span><span class="sn-lbl">YEARS</span></a>
   <a href="shouts.html"><span class="sn-icon">💭</span><span class="sn-lbl">SHOUTS</span></a>
   <a href="photos.html"><span class="sn-icon">📷</span><span class="sn-lbl">PHOTOS</span></a>
+  <div class="sn-grp">Places</div>
   <a class="active" href="trips.html"><span class="sn-icon">✈</span><span class="sn-lbl">TRIPS</span></a>
   <a href="world_cities.html"><span class="sn-icon">🌐</span><span class="sn-lbl">WORLD CITIES</span></a>
   <a href="venues.html"><span class="sn-icon">🏢</span><span class="sn-lbl">TOTAL PLACES</span></a>
-  <a href="companions.html"><span class="sn-icon">👥</span><span class="sn-lbl">WITH</span></a>
+  <div class="sn-grp">Insights</div>
   <a href="stats.html"><span class="sn-icon">📊</span><span class="sn-lbl">STATS</span></a>
+  <a href="years.html"><span class="sn-icon">🗓️</span><span class="sn-lbl">YEARS</span></a>
   <a href="compare.html"><span class="sn-icon">⚖️</span><span class="sn-lbl">COMPARE</span></a>
   <a href="life.html"><span class="sn-icon">🧬</span><span class="sn-lbl">LIFE</span></a>
+  <a href="companions.html"><span class="sn-icon">👥</span><span class="sn-lbl">WITH</span></a>
+  <div class="sn-sep"></div>
   <div class="sn-sep"></div>
   <button id="snThemeToggle"><span class="sn-icon" id="snThemeIcon">☀️</span><span class="sn-lbl" id="snThemeLbl">LIGHT</span></button>
 </nav>
