@@ -198,6 +198,7 @@
     "cities": [
       "Saint Petersburg",
       "Minsk",
+      "Novaya Borovaya",
       "Hrodna",
       "Lobok",
       "Novaye Kozinava",
@@ -1610,7 +1611,8 @@
     "cities": [
       "Maladzyechna",
       "Zarechye",
-      "Minsk"
+      "Minsk",
+      "Zhdanovichy"
     ],
     "tags": [],
     "top_cats": [
