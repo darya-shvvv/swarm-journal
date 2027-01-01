@@ -942,6 +942,7 @@
 
   # ══ RUSSIA / SAINT PETERSBURG ══
   "Санкт-Петербург": "Saint Petersburg"  # ok — Cyrillic
+  "город Санкт-Петербург": "Saint Petersburg"  # ok — Cyrillic, "city of" (2027-01 re-fetch)
   "Санкт–Петербург": "Saint Petersburg"  # ok — en-dash variant
   "Санкт-Петкрбург": "Saint Petersburg"  # ok — typo
   "Sankt-Peterburg": "Saint Petersburg"  # ok — transliteration
