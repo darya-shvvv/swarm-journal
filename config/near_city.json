@@ -1,0 +1,4 @@
+{
+  "_comment": "Reference city of a place that has no city of its own (a road, a train, a lake used from several towns): the big city nearby. A label in its own colour on the pages (scripts/near_city.py), never counted. Countries take config/capitals.json.",
+  "53bf68fd498e767d04e86758": "Minsk"
+}
