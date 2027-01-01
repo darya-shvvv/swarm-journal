@@ -345,7 +345,7 @@ a.detail-city:hover{border-color:#ff9a6b;color:#ff9a6b;}
   <div class="list-header">
     <div>
       <h1>Trip Journal</h1>
-      <div class="list-meta">39 trips &nbsp;·&nbsp; updated 2027-01-01 15:13 UTC</div>
+      <div class="list-meta">39 trips &nbsp;·&nbsp; updated 2027-01-01 15:45 UTC</div>
     </div>
   </div>
   <div class="page-insight" id="page-insight"></div>
@@ -940,7 +940,7 @@ const S={"new_country_by_year": [["2025", ["Belarus", "Russia"]], ["2026", ["Aze
   var el = document.getElementById('page-insight');
   if (el) {
     var kpis = S.trip_kpis || {};
-    var earthX = Math.round((S.total_km || 0) / 40075);
+    var earthX = ((S.total_km || 0) / 40075).toFixed(1);
     var txt = (S.trips_count || 0) + ' trips documented';
     if (kpis.avg_days) txt += ', averaging ' + kpis.avg_days + ' days each';
     txt += '. ' + Math.round(S.total_km || 0).toLocaleString() + '\u202fkm covered — ' + earthX + '\u00d7 around Earth.';
