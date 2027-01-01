@@ -57,5 +57,6 @@
   "6649d994907ded0712db4d11": {"lat": 55.882435, "lng": 37.417765, "_note": "Молодёжная 10: exact point, the API blurs private homes (2026-12-28)"},
   "681e0a63259ec4538f65febc": {"lat": 53.669021, "lng": 23.80451, "_note": "Поповича, 20: exact point, the API blurs private homes (2026-12-28)"},
   "6a084e6c626b4e6a22f4982c": {"lat": 53.881056, "lng": 30.265849, "_note": "Челюскинцев, 170А: exact point, the API blurs private homes (2026-12-28)"},
-  "699748e4e6d4dd7f75e4f96f": {"lat": 53.944478, "lng": 27.636585, "_note": "Калиновского, 81: exact point, the API blurs private homes (2026-12-28)"}
+  "699748e4e6d4dd7f75e4f96f": {"lat": 53.944478, "lng": 27.636585, "_note": "Калиновского, 81: exact point, the API blurs private homes (2026-12-28)"},
+  "502f9a2ae4b07d6b34fac873": {"city": "Minsk", "country": "Belarus", "_note": "M3 road: the city it starts from"}
 }
