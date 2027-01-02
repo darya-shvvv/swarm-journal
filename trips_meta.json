@@ -2194,8 +2194,8 @@
     "start_ts": 1792233923,
     "start_year": 2026,
     "duration": 1,
-    "checkin_count": 15,
-    "unique_places": 15,
+    "checkin_count": 14,
+    "unique_places": 14,
     "countries": [
       "Belarus"
     ],
@@ -2238,11 +2238,11 @@
         1
       ],
       [
-        "Church",
+        "Coffee Shop",
         1
       ],
       [
-        "Coffee Shop",
+        "Bus Stop",
         1
       ]
     ]
@@ -2316,8 +2316,8 @@
     "start_ts": 1795884637,
     "start_year": 2026,
     "duration": 6,
-    "checkin_count": 178,
-    "unique_places": 158,
+    "checkin_count": 177,
+    "unique_places": 157,
     "countries": [
       "Russia",
       "Belarus"
